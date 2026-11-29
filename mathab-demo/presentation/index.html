@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#f9f7ff" name="theme-color"/><title>مَثاب | العرض التفاعلي</title><style>
+:root{--deep:#282040;--violet:#7659de;--violet2:#9e7bf0;--lilac:#eee8ff;--cream:#fffdfb;--gold:#d8b57b;--muted:#807790;--line:#eee7f9;--ink:#3a2e57;--mint:#dcefe8;--rose:#fbe7e8;--shadow:0 30px 80px rgba(60,39,106,.13)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:'Noto Kufi Arabic','Tahoma',sans-serif;color:var(--deep);background:radial-gradient(circle at 80% 0%,#f0eafe,transparent 36%),#f8f7fb}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9f7eff;outline-offset:3px}button:disabled{opacity:.45;cursor:default}a{color:inherit;text-decoration:none}.app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}.stage{position:relative;width:min(calc(100vw - 28px),calc((100vh - 94px)*16/9));aspect-ratio:16/9;container-type:inline-size;flex:none;background:#fff;border:1px solid #ece5f4;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}.stage::before{content:'';position:absolute;width:44cqw;height:44cqw;left:-21cqw;top:-23cqw;border:1px solid rgba(174,150,236,.28);border-radius:50%;pointer-events:none}.slide{position:absolute;inset:0;padding:5.1cqw 5.8cqw 4.7cqw;display:none;overflow:hidden;isolation:isolate}.slide.active{display:block;animation:enter .45s both}@keyframes enter{from{opacity:.05;transform:translateY(1cqw) scale(.987)}to{opacity:1;transform:none}}.slide.soft{background:linear-gradient(145deg,#fbfaff 0%,#f6f1ff 100%)}.slide.dark{background:radial-gradient(circle at 10% 10%,#9676ed 0,transparent 38%),linear-gradient(120deg,#2f2452,#6e50cc 70%,#8566df);color:white}.dark .eyebrow,.dark .minor{color:#e6dafe}.slide-number{position:absolute;bottom:2.6cqw;left:3cqw;color:#b5a7d2;font-size:1.05cqw;letter-spacing:2px}.dark .slide-number{color:#d9c9fa}.eyebrow{color:#8463d8;font-size:1.18cqw;font-weight:800;letter-spacing:.02em;margin-bottom:1.25cqw}.big{font-size:4.25cqw;letter-spacing:-.08cqw;line-height:1.52;margin:0;font-weight:900}.big span,.mid-title span{color:var(--violet)}.dark .big span{color:#decafd}.mid-title{font-size:3.1cqw;line-height:1.48;letter-spacing:-.06cqw;margin:0 0 1.2cqw;font-weight:900}.minor{color:var(--muted);font-size:1.36cqw;line-height:1.95;margin:1.2cqw 0}.text-sm{font-size:1.08cqw;line-height:1.9;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:.5cqw;background:#f1ecff;border:1px solid #e3d9fc;border-radius:99px;padding:.48cqw 1cqw;color:#7559ce;font-size:.95cqw;font-weight:800}.dark .badge{background:#ffffff1e;color:white;border-color:#ffffff43}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:center;height:100%}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25cqw}.panel{background:rgba(255,255,255,.94);border:1px solid #ebe5f7;box-shadow:0 12px 26px rgba(66,44,117,.05);border-radius:1.7cqw;padding:1.8cqw}.panel h3{font-size:1.55cqw;margin:0 0 .6cqw}.panel p{font-size:1.12cqw;color:var(--muted);line-height:1.85;margin:.35cqw 0}.number{font-size:3.65cqw;color:var(--violet);font-weight:900;line-height:1.1}.pill{display:inline-block;border-radius:2cqw;border:1px solid #e9e0fb;background:#f9f7ff;padding:.6cqw 1.1cqw;font-size:.98cqw;color:#725cc1;font-weight:800}.btn{display:inline-flex;justify-content:center;align-items:center;gap:.6cqw;border:0;border-radius:.85cqw;padding:.8cqw 1.4cqw;background:var(--violet);color:white;font-size:1.05cqw;font-weight:800;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(118,89,222,.22)}.btn.light{background:#f3efff;color:#694cc6}.btn.outline{background:#fff;color:#7458d8;border:1px solid #e5dafb}.btn.small{font-size:.96cqw;padding:.58cqw 1.1cqw}.ghost{border:1px solid #e7ddf8;background:#fff;color:#7154d1}.chiprow{display:flex;gap:.65cqw;flex-wrap:wrap;margin:1.1cqw 0}.chip{border:1px solid #e4daf8;background:#fff;border-radius:99px;font-size:1cqw;color:#755bb6;padding:.55cqw 1.1cqw;font-weight:750}.chip.active{background:#7659de;color:white;border-color:#7659de}.card-row{display:flex;align-items:center;gap:1cqw;padding:1cqw 1.25cqw;border:1px solid #eee6f9;border-radius:1cqw;background:#fff;margin:.8cqw 0}.card-row strong{font-size:1.08cqw;display:block}.card-row small{font-size:.87cqw;color:#9387a8}.symbol{display:grid;place-items:center;width:3.3cqw;height:3.3cqw;border-radius:1cqw;background:#eee9ff;color:#805ee7;font-size:1.75cqw;flex:none}.orb{position:relative;width:30cqw;height:30cqw;border:1px solid #d2c2f5;border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg)}.orb:before,.orb:after{content:'';position:absolute;inset:5cqw -3cqw;border:1px solid #dcc8fb;border-radius:50%;transform:rotate(50deg)}.orb:after{inset:9cqw -4cqw;border-color:#dcc096;transform:rotate(-28deg)}.orb .planet{position:absolute;border-radius:50%;background:linear-gradient(130deg,#f8e8cf,#c8ace6);width:2.6cqw;height:2.6cqw;top:4cqw;right:1cqw;box-shadow:0 7px 20px #957acb40}.orb .planet.two{background:linear-gradient(120deg,#926de1,#5340a0);width:3.3cqw;height:3.3cqw;bottom:1cqw;top:auto;left:3cqw;right:auto}.orb .core{background:white;border-radius:2.1cqw;padding:2.5cqw;box-shadow:0 15px 50px rgba(91,62,178,.15);transform:rotate(18deg);display:grid;place-items:center;position:relative;z-index:1}.orb .core img{width:15cqw;height:15cqw;object-fit:contain}.spark{position:absolute;color:#ac82e6;font-size:3cqw}.spark.a{top:1cqw;left:2cqw}.spark.b{bottom:0;right:0;color:#d8b57b}.mock{width:100%;display:block;border-radius:1cqw;border:1px solid #ece7f7;box-shadow:0 20px 65px rgba(69,47,120,.12)}.mock-frame{border:1px solid #e9e2f7;border-radius:1.4cqw;background:white;padding:.8cqw;box-shadow:0 20px 50px rgba(63,43,107,.12)}.mock-bar{display:flex;gap:.45cqw;margin:0 .45cqw .65cqw;direction:ltr}.mock-bar i{display:block;width:.58cqw;height:.58cqw;border-radius:100%;background:#d4c5f1}.mock-bar i:nth-child(2){background:#efd5bc}.mock-bar i:nth-child(3){background:#d2ebe0}.mini-tag{position:absolute;border:1px solid #e8e1f4;background:white;border-radius:1cqw;padding:.7cqw 1cqw;box-shadow:0 15px 25px #4e387322;color:#6c51be;font-size:1cqw;font-weight:850}.ring{width:14cqw;height:14cqw;border-radius:50%;background:conic-gradient(var(--violet) 0 72%,#ede6fa 72% 100%);display:grid;place-items:center;transform:rotate(20deg)}.ring-inner{width:10.8cqw;height:10.8cqw;background:white;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(-20deg)}.ring-inner strong{font-size:3cqw;color:#6144be}.track{background:#eee9f9;height:.65cqw;border-radius:10px;overflow:hidden}.track>i{display:block;background:linear-gradient(90deg,#aa8aeb,#7358dc);height:100%;border-radius:10px;transition:width .35s}.scenario-center{position:absolute;top:12cqw;left:17cqw;width:48cqw;height:25cqw;border-radius:2cqw;background:#fff;border:1px solid #eee7f8;box-shadow:0 15px 50px #5c3e9b12;padding:2.2cqw;text-align:center}.scenario-center h3{font-size:2.3cqw;margin:1cqw 0}.float-mail{position:absolute;width:19cqw;border-radius:1cqw;border:1px solid #e6d9fa;background:white;padding:1.15cqw 1.4cqw;box-shadow:0 20px 30px #5c3e9b15;transition:transform .4s,opacity .4s}.float-mail strong{font-size:1.1cqw;display:block}.float-mail p{font-size:.88cqw;color:#897c9a;margin:.45cqw 0}.float-mail.one{right:4cqw;top:11cqw;transform:rotate(7deg)}.float-mail.two{left:5cqw;top:12cqw;transform:rotate(-6deg)}.float-mail.three{right:14cqw;bottom:7cqw;transform:rotate(-4deg)}.float-mail.four{left:14cqw;bottom:7cqw;transform:rotate(5deg)}.float-mail.burst{animation:bump .7s ease}@keyframes bump{50%{transform:translateY(-1.5cqw) rotate(0deg)}}.stepbar{display:flex;gap:1cqw;margin-top:3cqw;align-items:stretch}.stepunit{flex:1;background:#fff;border:1px solid #e7def7;border-radius:1.2cqw;padding:1.6cqw 1.2cqw;text-align:center;cursor:pointer;transition:.25s}.stepunit.on{background:#f2ecff;border-color:#bbabe9;transform:translateY(-.6cqw)}.stepunit b{display:block;font-size:2.35cqw;color:#8a6de2}.stepunit strong{font-size:1.05cqw}.stepunit small{display:block;font-size:.78cqw;color:var(--muted)}.highlight-line{background:#f5efff;border:1px solid #e6dcfa;border-radius:1.1cqw;padding:1.1cqw 1.4cqw;color:#6551a0;font-size:1.12cqw}.persona{border:1px solid #eae1f8;border-radius:1.6cqw;background:white;padding:1.6cqw;cursor:pointer;min-height:12cqw;transition:.25s}.persona.on{border-color:#946fe3;box-shadow:0 14px 24px #7557c828;background:#fbf9ff}.persona i{font-style:normal;font-size:2.7cqw}.persona strong{display:block;font-size:1.4cqw;margin-top:1cqw}.persona small{font-size:.94cqw;color:var(--muted)}.hotspot{position:absolute;width:2.8cqw;height:2.8cqw;border-radius:50%;border:2px solid white;background:var(--violet);color:white;font-size:1.25cqw;font-weight:900;box-shadow:0 0 0 .6cqw #7958e548;z-index:5}.hotspot.on{background:#d6b27a;box-shadow:0 0 0 .7cqw #d8b57b55}.hotspot-info{margin-top:1.2cqw;padding:1cqw 1.5cqw;background:#f7f3ff;border:1px solid #e8dffa;border-radius:1.1cqw;min-height:5.4cqw}.hotspot-info b{display:block;font-size:1.18cqw}.hotspot-info p{margin:.3cqw 0;color:#7c6e9e;font-size:1cqw}.plan-card{background:#fff;border:1px solid #e5dcf7;border-radius:1.25cqw;text-align:right;padding:1.35cqw;cursor:pointer;transition:.22s}.plan-card.on{border-color:#8062df;background:#f8f4ff;box-shadow:0 8px 23px #7355d11c;transform:translateY(-.3cqw)}.plan-card strong{font-size:1.22cqw}.plan-card p{font-size:.9cqw;color:var(--muted);line-height:1.8}.plan-bars{display:flex;align-items:end;gap:.8cqw;justify-content:space-between;height:14cqw;margin:2cqw 0 0}.plan-bar{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.3cqw}.plan-bar>div{height:10cqw;display:flex;align-items:end;width:65%}.plan-bar i{width:100%;background:linear-gradient(180deg,#ad91f0,#7558dd);display:block;border-radius:.6cqw .6cqw .25cqw .25cqw;transition:height .3s}.plan-bar small{font-size:.85cqw;color:#817397}.status-box{display:inline-flex;align-items:center;gap:.6cqw;border:1px solid #e9e1f8;border-radius:20px;background:#f6f2ff;padding:.65cqw 1.1cqw;color:#8066c6;font-size:1cqw;font-weight:800}.status-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.75cqw;margin-top:2cqw}.status-step{padding:1.4cqw .55cqw;border:1px solid #ebe3f9;background:white;border-radius:1cqw;text-align:center;cursor:pointer;font-size:.92cqw;color:#847993;min-height:6cqw}.status-step.on{background:#7459db;color:white;border-color:#7459db}.status-step span{font-size:1.6cqw;display:block;margin-bottom:.5cqw}.timeline{display:flex;align-items:center;justify-content:center;gap:.4cqw;margin:2.2cqw 0}.timeline .dot{width:.9cqw;height:.9cqw;border-radius:50%;background:#c6b8ea}.timeline .dash{width:13cqw;border-top:2px dashed #d1c2ee}.switchline{display:flex;gap:1.3cqw;align-items:center}.demo-stage{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;margin:2.4cqw 0}.demo-check{height:19cqw;border:1px solid #e6def4;border-radius:1.2cqw;background:#fff;padding:1.6cqw}.demo-check h3{font-size:1.4cqw}.demo-check p{font-size:1.05cqw;color:#766d82;line-height:1.9}.path-dots{display:flex;gap:.45cqw;justify-content:center}.path-dots i{width:3.5cqw;height:.35cqw;border-radius:10px;background:#e6ddf6;transition:.25s}.path-dots i.on{background:#7659de}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw;margin-top:3cqw}.roadmap>div{border:1px solid #e7dff5;background:#fff;border-radius:1.3cqw;padding:1.8cqw;min-height:20cqw}.roadmap .today{border-color:#9072e0;background:#f9f5ff}.roadmap b{display:block;font-size:1.45cqw;margin:1.2cqw 0}.roadmap p{font-size:1.08cqw;color:var(--muted);line-height:1.9}.privacy-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw;margin-top:3.5cqw}.privacy-cards .panel{min-height:15cqw}.privacy-cards .symbol{margin-bottom:1.5cqw}.foot-caveat{position:absolute;bottom:2.7cqw;right:5.9cqw;color:#998da9;font-size:.9cqw}.closing{position:relative;display:flex;height:100%;flex-direction:column;justify-content:center;align-items:center;text-align:center}.closing img{width:15.5cqw;height:15.5cqw;object-fit:contain}.closing h1{font-size:4cqw;margin:2cqw 0 1cqw}.closing p{font-size:1.7cqw;color:#e5d9ff}.controls{width:min(calc(100vw - 28px),calc((100vh - 94px)*16/9));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#786a93;direction:rtl;font-size:13px;flex:none}.controls>div{display:flex;align-items:center;gap:9px}.ctrl{border:1px solid #e4dcf1;background:#fff;color:#584484;border-radius:11px;padding:8px 13px;font-size:12px}.ctrl.primary{background:#7659de;color:#fff;border-color:#7659de}.progress{width:min(22vw,170px);height:5px;border-radius:10px;background:#e9e0f6;overflow:hidden}.progress i{display:block;height:100%;background:#8e6be2;transition:width .3s}.slide-label{font-weight:800;color:#635382}.page-counter{color:#988daf;font-size:12px}.notes-pane{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);width:min(800px,95vw);max-height:30vh;overflow:auto;background:white;border:1px solid #e1d6f3;border-radius:14px;padding:15px 18px;box-shadow:var(--shadow);z-index:100;font-size:13px;line-height:2;color:#604e87}.notes-pane[hidden]{display:none}.jump-layer{position:fixed;inset:0;background:#201733b5;display:none;place-items:center;z-index:80}.jump-layer.open{display:grid}.jump-box{width:min(740px,94vw);max-height:82vh;overflow:auto;border-radius:20px;background:#fff;padding:25px}.jump-box h2{margin:0 0 15px}.jump-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.jump-links button{padding:10px;border:1px solid #e8dff7;background:#faf8ff;border-radius:10px;text-align:right;font-size:12px}.kbd{border-radius:6px;background:#eee8fb;padding:3px 7px;font-size:11px}.hide{display:none!important}input[type=range]{accent-color:#7659de;width:100%}
+@media(max-width:700px){.app{gap:10px;justify-content:center}.controls{gap:3px;font-size:10px}.slide-label{max-width:24vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ctrl{padding:7px 9px;font-size:10px}.progress{display:none}.stage{width:calc(100vw - 12px);border-radius:9px}.jump-links{grid-template-columns:1fr 1fr}.panel{box-shadow:none}}@media print{html,body{height:auto;overflow:visible}.app{display:block;padding:0}.stage{width:100%;height:auto;aspect-ratio:auto;border:none;box-shadow:none;overflow:visible}.slide{position:relative;display:block!important;page-break-after:always;width:100%;height:56.25vw;min-height:500px}.controls,.notes-pane,.jump-layer{display:none!important}}
+</style><style id="v2-overrides">@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap");
+:root{--deep:#241B44;--violet:#7659DE;--violet2:#A88AF5;--lilac:#F4EEFF;--surface:#FCFAFF;--gold:#DAB983;--muted:#8C81A7;--line:#E8E0F6;--shadow-lg:0 34px 84px rgba(53,33,99,.16);--shadow-md:0 18px 42px rgba(72,49,130,.10)}
+html,body,button,input,textarea,select{font-family:"Tajawal","Cairo","Segoe UI",Tahoma,Arial,sans-serif !important}
+.big,.mid-title,.eyebrow,.badge,.btn,.stepunit strong,.persona strong,.panel h3,.number,h1,h2,h3{font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif !important}
+body{background:linear-gradient(180deg,#f4efff 0%,#faf8ff 100%)}
+.stage{border:none;border-radius:2.2cqw;background:#fbf8ff;box-shadow:0 36px 120px rgba(77,50,143,.16)}
+.stage::before{display:none}
+.slide{padding:4.45cqw 4.95cqw 4.1cqw}
+.slide.soft{background:radial-gradient(circle at 0% 0%,rgba(205,190,248,.24),transparent 23%),linear-gradient(180deg,#fcfbff 0%,#f7f3ff 100%)}
+.slide.dark{background:radial-gradient(circle at 18% 8%,rgba(194,174,255,.34),transparent 24%),linear-gradient(135deg,#2a1f4d 0%,#4e38a3 46%,#7659de 100%)}
+.eyebrow{font-size:1.04cqw;letter-spacing:.02em;color:#8b70de;margin-bottom:1.0cqw}
+.badge{padding:.55cqw 1.15cqw;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#7356cd;font-size:.92cqw}
+.dark .badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.big{font-size:4.55cqw;line-height:1.28;letter-spacing:-.1cqw}
+.mid-title{font-size:2.95cqw;line-height:1.4;letter-spacing:-.05cqw}
+.minor{font-size:1.28cqw;line-height:1.92;color:var(--muted)}
+.text-sm{color:var(--muted)}
+.btn{border-radius:1.05cqw;padding:.88cqw 1.55cqw;font-size:1.01cqw;box-shadow:0 12px 28px rgba(118,89,222,.16)}
+.btn.light{background:rgba(255,255,255,.95);color:#6d50cf}
+.btn.outline,.ghost{border-color:#e3daf7}
+.pill,.chip,.card-row,.panel,.persona,.stepunit,.plan-card,.status-step,.hotspot-info,.highlight-line{border-color:#e7def8 !important}
+.panel,.persona,.stepunit,.plan-card,.status-step,.hotspot-info,.highlight-line,.mock-frame{box-shadow:var(--shadow-md)}
+.mock-frame{border-radius:1.5cqw;background:rgba(255,255,255,.95)}
+.hotspot{box-shadow:0 0 0 .6cqw rgba(121,88,229,.17)}
+.slide-number{font-size:.96cqw;left:2.6cqw;bottom:2.3cqw}
+.hero-slide{padding:2.4cqw 4.1cqw 3.2cqw;color:#fff}
+.hero-shell{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:2}
+.hero-brand{display:inline-flex;align-items:center;gap:.45cqw;padding:.38cqw .92cqw;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;font-weight:800;font-size:.92cqw;letter-spacing:.02em;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-visual{position:relative;width:24cqw;height:16.7cqw;display:grid;place-items:center;margin:1.3cqw auto 1.9cqw}
+.hero-visual::before,.hero-visual::after{content:"";position:absolute;inset:1cqw 0;border:1px solid rgba(209,190,255,.36);border-radius:50%;transform:rotate(-14deg)}
+.hero-visual::after{inset:1.9cqw -.6cqw;border-color:rgba(219,188,129,.46);transform:rotate(24deg)}
+.hero-core{position:relative;z-index:1;width:10.8cqw;height:10.8cqw;border-radius:2.2cqw;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 26px 60px rgba(28,19,57,.20)}
+.hero-core img{width:8.6cqw;height:8.6cqw;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(78,59,155,.18))}
+.hero-planet,.hero-star{position:absolute;display:block}
+.hero-planet{border-radius:50%;background:linear-gradient(135deg,#f5e5c8,#8b6ff0);box-shadow:0 10px 24px rgba(35,22,73,.18)}
+.hero-planet.a{width:1.9cqw;height:1.9cqw;right:1.7cqw;top:1.15cqw}
+.hero-planet.b{width:2.25cqw;height:2.25cqw;left:2.3cqw;bottom:1.1cqw;background:linear-gradient(135deg,#8f72f3,#5b44b4)}
+.hero-star{color:#e9d3fb;font-size:1.5cqw}
+.hero-star.a{left:2cqw;top:2.8cqw;color:#b996ff}
+.hero-star.b{right:0;bottom:3.6cqw;color:#e2c27a}
+.hero-star.c{left:4.4cqw;bottom:4.5cqw;font-size:1.05cqw;color:#f3dfbb}
+.hero-title{font-family:"Cairo","Tajawal",sans-serif;margin:0;font-size:4.7cqw;line-height:1.28;letter-spacing:-.11cqw;font-weight:900;color:#F7EEFF;text-shadow:0 10px 26px rgba(25,14,57,.14)}
+.hero-title .accent{color:#EED9FF}
+.hero-subtitle{max-width:44cqw;margin:1.15cqw auto 0;font-size:1.45cqw;line-height:1.9;color:#F2E9FF}
+.hero-subtitle strong{color:#fff}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:.85cqw;margin-top:2.2cqw;flex-wrap:wrap}
+.hero-actions .btn{min-width:9.5cqw;padding:.94cqw 1.5cqw}
+.hero-actions .btn.light{background:rgba(255,255,255,.92)}
+.hero-actions .btn.outline{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
+.hero-note{margin-top:1.1cqw;color:#e7d9ff;font-size:.92cqw}
+.hero-end .hero-title{font-size:4.05cqw}
+.hero-end .hero-subtitle{max-width:38cqw}
+.hero-end .hero-core{width:11.3cqw;height:11.3cqw}
+.cover-glow{position:absolute;inset:auto auto 13% 18%;width:14cqw;height:14cqw;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);filter:blur(16px)}
+
+.hero-core{background:transparent;box-shadow:none;width:13cqw;height:13cqw}
+.hero-core::before{content:"";position:absolute;inset:1.4cqw;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.08) 55%,transparent 72%);filter:blur(6px);border-radius:50%;z-index:-1}
+.hero-core img{width:11.6cqw;height:11.6cqw;object-fit:contain;filter:drop-shadow(0 16px 28px rgba(31,19,68,.20))}
+.hero-subtitle{max-width:48cqw}
+#s2 .scenario-center{top:10.1cqw;height:17.3cqw;width:50cqw;padding:2.6cqw;border-radius:2.1cqw}
+#s2 .float-mail{opacity:.86 !important;background:rgba(255,255,255,.9)}
+#s2 .float-mail.one{top:9cqw;right:3.5cqw}
+#s2 .float-mail.two{top:10.5cqw;left:3.8cqw}
+#s2 .float-mail.three{bottom:6.4cqw;right:9cqw}
+#s2 .float-mail.four{bottom:6.1cqw;left:8.4cqw}
+#s2 .scenario-bottom{position:absolute;left:4.8cqw;right:4.8cqw;bottom:2.85cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw}
+#s2 .scenario-bottom .mini-box{background:rgba(255,255,255,.78);border:1px solid #e8e0f8;border-radius:1.1cqw;padding:1cqw 1.15cqw;box-shadow:var(--shadow-md);text-align:center}
+#s2 .scenario-bottom .mini-box b{display:block;font-size:1.02cqw;color:var(--deep);margin-bottom:.25cqw}
+#s2 .scenario-bottom .mini-box span{font-size:.88cqw;color:var(--muted)}
+.fill-panels .grid3{margin-top:2.15cqw;align-items:stretch}
+.fill-panels .panel,.fill-panels .persona{min-height:12.5cqw;padding:1.9cqw 1.45cqw;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.fill-panels .panel .symbol{margin:0 auto .9cqw;width:3.6cqw;height:3.6cqw;font-size:1.8cqw}
+.fill-panels .panel h3{font-size:1.6cqw;margin:.15cqw 0 .55cqw}
+.fill-panels .panel p{font-size:1.08cqw;line-height:1.92}
+.fill-panels .highlight-line{margin-top:1.75cqw;min-height:5.45cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.35cqw;padding:1.1cqw 1.5cqw}
+.fill-panels .highlight-line .hl-main{font-size:1.18cqw;color:#5f4a9d;font-weight:800}
+.fill-panels .highlight-line .hl-sub{font-size:1.01cqw;color:var(--muted)}
+#s4 .grid2{grid-template-columns:1.02fr .98fr;gap:2.4cqw;align-items:center}
+#s4 .mock-frame{padding:.9cqw;border-radius:1.7cqw;transform:rotate(-1.5deg)}
+#s4 .mock{max-height:23.6cqw;object-fit:cover;object-position:top}
+#s4 .solution-note{margin-top:1.8cqw;padding:1.15cqw 1.25cqw;border-radius:1.1cqw;background:rgba(255,255,255,.75);border:1px solid #e7def8;color:#6c59a4;font-size:1.04cqw;line-height:1.8;box-shadow:var(--shadow-md)}
+#s4 .chiprow{margin-top:1.35cqw;gap:.7cqw}
+#s4 .pill{padding:.72cqw 1.22cqw;font-size:1.02cqw}
+#s5 .grid3{margin-top:2.1cqw}
+#s5 .persona i{font-size:2.3cqw}
+#s5 .persona strong{font-size:1.48cqw}
+#s5 .persona small{font-size:1cqw}
+#s6 .stepbar{margin-top:2.15cqw;gap:.8cqw}
+#s6 .stepunit{min-height:9.8cqw;padding:1.45cqw 1cqw;display:flex;flex-direction:column;justify-content:center}
+#s6 .stepunit b{font-size:2.7cqw;margin-bottom:.35cqw}
+#s6 .stepunit strong{font-size:1.16cqw}
+#s6 .stepunit small{font-size:.88cqw;line-height:1.6}
+#s6 #stepInfo{margin-top:1.8cqw;min-height:5.6cqw;display:flex;align-items:center;justify-content:center;padding:1.3cqw 1.5cqw}
+#s6 .minor{margin-top:1cqw}
+
+/* V4 refinements */
+#s2 .mid-title{position:relative;z-index:2;margin-bottom:.6cqw}
+#s2 .scenario-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:1.3cqw;align-items:start;margin-top:2.1cqw}
+#s2 .scenario-center{position:relative;top:auto;left:auto;width:auto;height:auto;min-height:18.3cqw;padding:2.1cqw 2.2cqw 1.9cqw;text-align:right;border-radius:1.8cqw;display:flex;flex-direction:column;justify-content:center}
+#s2 .scenario-center .badge{align-self:flex-start;margin-bottom:.7cqw}
+#s2 .scenario-center h3{font-size:2.15cqw;margin:.4cqw 0 .7cqw}
+#s2 .scenario-center .text-sm{font-size:1.06cqw}
+#s2 .scenario-center .btn{align-self:flex-start;margin-top:1cqw}
+#s2 .scenario-right{display:grid;grid-template-columns:1fr 1fr;gap:1cqw}
+#s2 .float-mail{position:relative;width:auto;inset:auto;transform:none !important;opacity:1 !important;padding:1.05cqw 1.1cqw;border-radius:1.15cqw;background:rgba(255,255,255,.92)}
+#s2 .float-mail strong{font-size:1cqw}
+#s2 .float-mail p{font-size:.86cqw;line-height:1.65}
+#s2 .float-mail.one,#s2 .float-mail.two,#s2 .float-mail.three,#s2 .float-mail.four{top:auto;right:auto;bottom:auto;left:auto}
+#s2 .scenario-bottom{left:0;right:0;bottom:auto;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8cqw;margin-top:1.05cqw}
+#s2 .scenario-bottom .mini-box{padding:.85cqw .95cqw;border-radius:.95cqw}
+#s2 .scenario-bottom .mini-box b{font-size:.96cqw}
+#s2 .scenario-bottom .mini-box span{font-size:.8cqw;line-height:1.5;display:block}
+.icon-bubble{width:4.1cqw;height:4.1cqw;display:grid;place-items:center;border-radius:1.2cqw;background:linear-gradient(180deg,#F4EEFF,#fff);border:1px solid #e7def8;box-shadow:0 14px 26px rgba(95,73,155,.08);margin:0 auto .85cqw;position:relative;font-size:2.05cqw}
+.icon-bubble::after{content:'✦';position:absolute;left:.45cqw;top:.3cqw;font-size:.72cqw;color:#d9bb82;opacity:.9}
+.icon-bubble.alt::after{content:'✧';color:#9b7ff0}
+.icon-bubble.teal::after{content:'•';font-size:1.1cqw;color:#85c8c0}
+#s3 .panel h3,#s12 .panel h3{font-size:1.52cqw}
+#s3 .panel p,#s12 .panel p{font-size:1.02cqw}
+.stepbadge{display:grid;place-items:center;width:3.7cqw;height:3.7cqw;margin:0 auto .55cqw;border-radius:1.15cqw;background:linear-gradient(180deg,#F4EEFF,#fff);border:1px solid #e7def8;box-shadow:0 14px 26px rgba(95,73,155,.08);font-size:1.95cqw;position:relative}
+.stepbadge::after{content:'✦';position:absolute;right:.35cqw;top:.2cqw;font-size:.68cqw;color:#d9bb82}
+#s6 .stepunit b{display:none}
+#s6 .stepunit{min-height:10.1cqw}
+#s6 .stepunit strong{font-size:1.08cqw;line-height:1.5}
+#s6 .stepunit small{font-size:.84cqw;line-height:1.6}
+#s11 .roadmap-journey{margin-top:2cqw}
+.roadmap-track{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1.1cqw;padding:1.3cqw 1.2cqw 0}
+.roadmap-track::before{content:'';position:absolute;right:7.5%;left:7.5%;top:3.25cqw;height:0;border-top:2px dashed #d9c9fa}
+.road-node{position:relative;z-index:1;flex:1;background:none;border:0;padding:0;text-align:center}
+.road-node .node-dot{width:4.15cqw;height:4.15cqw;border-radius:50%;margin:0 auto .65cqw;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f5efff);border:1px solid #e7def8;box-shadow:0 18px 32px rgba(95,73,155,.10);font-size:1.92cqw;color:#7659DE;transition:.25s}
+.road-node .node-label{display:block;font-size:1cqw;color:#7c6caa;font-weight:800}
+.road-node .node-title{display:block;margin-top:.2cqw;font-size:1.12cqw;font-weight:900;color:#2d234f}
+.road-node.active .node-dot{background:linear-gradient(180deg,#8b6ef0,#6b4ee1);color:#fff;transform:translateY(-.2cqw);box-shadow:0 20px 38px rgba(106,77,223,.24)}
+.road-node.active .node-label,.road-node.active .node-title{color:#5b44b4}
+.road-details{margin-top:1.4cqw;min-height:10.2cqw;padding:1.55cqw 1.7cqw;border-radius:1.35cqw;background:rgba(255,255,255,.94);border:1px solid #e7def8;box-shadow:var(--shadow-md)}
+.road-details .road-badge{display:inline-flex;align-items:center;gap:.4cqw;padding:.4cqw .9cqw;border-radius:99px;background:#f1ecff;color:#7459ce;font-size:.92cqw;font-weight:800;border:1px solid #e5dbfb;margin-bottom:.75cqw}
+.road-details h3{margin:.1cqw 0 .55cqw;font-size:1.72cqw}
+.road-details p{margin:0;font-size:1.06cqw;line-height:1.92;color:var(--muted)}
+
+/* V5 final polish */
+.hero-note{max-width:30cqw;font-size:1.05cqw;line-height:1.9}
+.mid-title{max-width:42cqw}
+#s3 .minor,#s5 .minor,#s12 .minor{max-width:42cqw}
+#s8 .minor{max-width:34cqw}
+#s9 .minor{max-width:40cqw}
+#s10 .demo-check h3{font-size:1.55cqw;line-height:1.6}
+#s10 .demo-check p{font-size:1.02cqw;line-height:1.95}
+#s7 .hotspot-info{min-height:6.2cqw}
+#s11 .highlight-line,#s12 .highlight-line{font-size:1.05cqw;line-height:1.9}
+
+/* V6: slides 8 and 9 refinements */
+#s8 .grid2,#s9 .panel{overflow:visible}
+#s8 .plan-showcase{grid-template-columns:1.02fr .98fr;gap:2.1cqw;align-items:center;height:auto;margin-top:1.2cqw}
+#s8 .plan-visual{padding:1.75cqw 1.55cqw 1.35cqw;min-height:22.8cqw}
+#s8 .plan-visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7cqw}
+#s8 .plan-visual-head strong{font-size:1.35cqw}
+#s8 .auto-badge{background:#fbf8ff}
+#s8 .plan-bars{height:13.8cqw;margin-top:1.4cqw}
+#s8 .plan-bars small{font-size:.82cqw;line-height:1.55}
+#s8 .highlight-line{min-height:4.9cqw;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.04cqw;line-height:1.85}
+#s8 .plan-journey{margin-top:1.2cqw}
+#s8 .plan-track{position:relative;display:flex;justify-content:space-between;gap:.85cqw;padding:1.15cqw .25cqw .2cqw}
+#s8 .plan-track::before{content:'';position:absolute;left:8%;right:8%;top:2.2cqw;border-top:2px dashed #d6c7f7}
+#s8 .plan-node{position:relative;z-index:1;flex:1;border:0;background:none;padding:0;text-align:center;cursor:pointer}
+#s8 .plan-node .dot{width:3.7cqw;height:3.7cqw;margin:0 auto .52cqw;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f5efff);border:1px solid #e8defb;box-shadow:0 16px 28px rgba(95,73,155,.08);font-size:1.55cqw;color:#7659de;transition:.25s}
+#s8 .plan-node b{display:block;font-size:1.05cqw;color:#2d234f;margin-bottom:.15cqw}
+#s8 .plan-node small{display:block;font-size:.82cqw;color:#8b7da8;line-height:1.55}
+#s8 .plan-node.active .dot{background:linear-gradient(180deg,#8e72ef,#6e51df);color:#fff;transform:translateY(-.25cqw);box-shadow:0 18px 34px rgba(106,77,223,.22)}
+#s8 .plan-node.active b{color:#6148c8}
+#s8 .plan-node.active small{color:#745fb5}
+#s8 .plan-meta{display:flex;justify-content:space-between;align-items:center;gap:1cqw;margin-top:1.2cqw}
+#s8 .plan-mini-note{font-size:.9cqw;color:#8d80a6}
+#s8 .slider-panel{margin-top:1.15cqw;padding:1.2cqw 1.25cqw}
+#s8 .slider-panel .text-sm{font-size:1cqw}
+#s8 .slider-panel .plan-assess-strong{display:block;color:#6d52d7;font-weight:800;margin-top:.42cqw}
+#s8 .foot-caveat{font-size:.88cqw;max-width:38cqw;text-align:right}
+
+#s9 .deliver-live{display:grid;grid-template-rows:auto auto auto;gap:1.2cqw}
+#s9 .deliver-overview{display:grid;grid-template-columns:10.2cqw 1fr;gap:1.35cqw;align-items:center}
+#s9 .deliver-card{background:#faf7ff;border:1px solid #ebe2fb;border-radius:1.25cqw;padding:1.25cqw 1.35cqw;min-height:8.6cqw;box-shadow:0 10px 22px rgba(95,73,155,.06)}
+#s9 .deliver-card h4{margin:.7cqw 0 .5cqw;font-size:1.55cqw;color:#2d234f}
+#s9 .deliver-card p{margin:0;font-size:1.02cqw;line-height:1.9;color:#7d7197}
+#s9 .deliver-timeline{position:relative;display:flex;justify-content:space-between;gap:.8cqw;padding-top:.4cqw}
+#s9 .deliver-timeline::before{content:'';position:absolute;left:6%;right:6%;top:2.45cqw;border-top:2px dashed #d9c9fa}
+#s9 .deliver-node{position:relative;z-index:1;flex:1;border:1px solid #e9e0f8;background:#fff;border-radius:1.1cqw;padding:1.05cqw .5cqw .95cqw;text-align:center;cursor:pointer;transition:.22s;min-height:7.4cqw}
+#s9 .deliver-node span{display:grid;place-items:center;width:2.9cqw;height:2.9cqw;margin:0 auto .48cqw;border-radius:50%;background:#f3edff;color:#7659de;font-size:1.28cqw;border:1px solid #e2d8fa;transition:.22s}
+#s9 .deliver-node b{display:block;font-size:.98cqw;color:#2f2451;margin-bottom:.12cqw}
+#s9 .deliver-node small{display:block;font-size:.78cqw;color:#9185a8;line-height:1.5}
+#s9 .deliver-node.on{background:linear-gradient(180deg,#7d61e6,#694ddc);border-color:#6b4ee1;transform:translateY(-.18cqw);box-shadow:0 16px 28px rgba(106,77,223,.20)}
+#s9 .deliver-node.on span{background:#fff;color:#6d52d7;border-color:#fff}
+#s9 .deliver-node.on b,#s9 .deliver-node.on small{color:#fff}
+#s9 #deliverHelp{text-align:center;font-size:1cqw;color:#7d6b9c}
+#s9 .deliver-auto-note{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
+#s9 .deliver-auto-note .badge{background:#fbf8ff}
+#s9 .ring{transition:background .35s ease}
+
+.hero-logo-bright{filter:drop-shadow(0 14px 28px rgba(255,255,255,.12)) drop-shadow(0 12px 30px rgba(31,19,68,.22)) !important;}
+
+.presenter-tag{display:inline-flex;align-items:center;gap:.45cqw;margin-top:1.05cqw;padding:.58cqw 1.05cqw;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);backdrop-filter:blur(10px);color:#F6F1FF;font-size:.98cqw;font-weight:700;box-shadow:0 10px 24px rgba(23,15,52,.12)}
+.presenter-tag.light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
+.presenter-tag .dot{font-size:.88cqw;color:#DCC590}
+.presenter-tag.soft{background:rgba(255,255,255,.16)}
+
+#s9 .deliver-node span{font-size:1.15cqw;background:linear-gradient(180deg,#f7f3ff,#efe6ff);box-shadow:0 10px 18px rgba(95,73,155,.10)}
+#s9 .deliver-node.on span{transform:scale(1.06);box-shadow:0 12px 22px rgba(255,255,255,.22)}
+
+/* V7.2 - Slide 7 clarity improvements */
+#s7 .ui-side{display:flex;flex-direction:column;gap:1cqw}
+#s7 .ui-hint{font-size:.96cqw;color:#8c80a5;line-height:1.8;margin:.25cqw 0 .15cqw}
+#s7 .feature-stack{display:flex;flex-direction:column;gap:.8cqw;margin-top:.2cqw}
+#s7 .feature-card{display:flex;align-items:center;gap:1cqw;padding:1.05cqw 1.15cqw;border:1px solid #ece4fb;border-radius:1.05cqw;background:#fff;cursor:pointer;transition:.22s}
+#s7 .feature-card:hover{transform:translateY(-.08cqw)}
+#s7 .feature-card.on{background:#faf7ff;border-color:#9b7de7;box-shadow:0 14px 28px rgba(106,77,223,.10)}
+#s7 .feature-no{display:grid;place-items:center;width:2.45cqw;height:2.45cqw;border-radius:.8cqw;background:#f2ebff;color:#7659de;font-size:1.08cqw;font-weight:900;flex:none}
+#s7 .feature-card.on .feature-no{background:linear-gradient(180deg,#8669ea,#6f52df);color:#fff}
+#s7 .feature-icon{display:grid;place-items:center;width:3.15cqw;height:3.15cqw;border-radius:1cqw;background:#f3edff;color:#7a5fe2;font-size:1.4cqw;flex:none;box-shadow:0 10px 20px rgba(95,73,155,.07)}
+#s7 .feature-card.on .feature-icon{background:linear-gradient(180deg,#f6f1ff,#eee5ff)}
+#s7 .feature-copy strong{display:block;font-size:1.1cqw;color:#2f2451;margin-bottom:.18cqw}
+#s7 .feature-copy small{display:block;font-size:.89cqw;color:#8f84a7;line-height:1.7}
+#s7 .ui-summary{margin-top:.15cqw;padding:1.1cqw 1.3cqw;background:#f7f3ff;border:1px solid #e7def9;border-radius:1.05cqw;min-height:6cqw}
+#s7 .ui-summary .mini-title{font-size:.86cqw;color:#8a7ba9;font-weight:800;margin-bottom:.22cqw}
+#s7 .ui-summary b{display:block;font-size:1.15cqw;color:#2f2451;margin-bottom:.26cqw}
+#s7 .ui-summary p{margin:0;color:#7e709e;font-size:.98cqw;line-height:1.82}
+
+/* V7.3 | Slide 07: guaranteed slide fit and readable visual detail */
+#s7{padding-top:3.3cqw;padding-bottom:3.15cqw}
+#s7 .eyebrow{margin-bottom:.65cqw}
+#s7 .mid-title{max-width:none;font-size:2.9cqw;line-height:1.4;margin:0 0 1.25cqw;white-space:nowrap}
+#s7 .slide7-grid{display:grid;grid-template-columns:.79fr 1.21fr;direction:rtl;gap:2.15cqw;height:30.2cqw;align-items:stretch}
+#s7 .slide7-choices{display:flex;flex-direction:column;gap:.75cqw;min-width:0}
+#s7 .slide7-intro{margin:0 0 .15cqw;font-size:.98cqw;line-height:1.7;color:#83779d}
+#s7 .slide7-choice{border:1px solid #e7def7;background:#fff;border-radius:1.05cqw;padding:1.02cqw 1.02cqw;min-height:6.25cqw;display:flex;align-items:center;gap:.84cqw;text-align:right;transition:background .2s,border-color .2s,box-shadow .2s}
+#s7 .slide7-choice.is-active{border-color:#9579e5;background:#f8f5ff;box-shadow:0 12px 24px rgba(104,78,177,.11)}
+#s7 .slide7-choice:focus-visible{outline:3px solid #a88af5;outline-offset:2px}
+#s7 .slide7-choice-icon{width:3.35cqw;height:3.35cqw;display:grid;place-items:center;border-radius:1cqw;background:#f2ebff;font-size:1.5cqw;flex:none}
+#s7 .slide7-choice-text{flex:1;min-width:0}
+#s7 .slide7-choice-text strong{display:block;font-size:1.18cqw;color:#32264f;line-height:1.45}
+#s7 .slide7-choice-text small{display:block;color:#8a7da0;font-size:.93cqw;line-height:1.7;margin-top:.26cqw}
+#s7 .slide7-choice-number{font-size:1cqw;color:#937ad3;font-weight:900;flex:none}
+#s7 .slide7-summary{background:#f4efff;border:1px solid #e6dcfa;border-radius:1.05cqw;padding:.85cqw 1.2cqw;min-height:4.5cqw;margin-top:.1cqw}
+#s7 .slide7-summary strong{display:block;color:#574192;font-size:1.06cqw;line-height:1.55}
+#s7 .slide7-summary p{margin:.25cqw 0 0;font-size:.91cqw;line-height:1.65;color:#83769d}
+#s7 .slide7-viewer{height:100%;background:#fff;border:1px solid #e8e0f6;border-radius:1.35cqw;box-shadow:0 18px 38px rgba(70,49,125,.09);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+#s7 .slide7-viewer-head{height:3.25cqw;display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:0 1.2cqw;border-bottom:1px solid #eee9f7;font-weight:750;font-size:.92cqw;color:#725aab}
+#s7 .slide7-live-dot{display:inline-block;width:.52cqw;height:.52cqw;background:#8c6ce7;border-radius:50%;margin-left:.38cqw}
+#s7 .slide7-image-stage{min-height:0;flex:1;background:linear-gradient(145deg,#f8f5ff,#fff);display:grid;place-items:center;overflow:hidden;padding:.95cqw}
+#s7 .slide7-image-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:opacity .18s ease;filter:drop-shadow(0 .5cqw 1.3cqw rgba(90,61,150,.11))}
+#s7 .slide7-viewer-footer{min-height:3.45cqw;display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:0 1.1cqw;border-top:1px solid #eee9f7;color:#8e82a8;font-size:.93cqw}
+#s7 .slide7-zoom-action{border:1px solid #ddd0fa;background:#f2edff;color:#7458ce;font-size:.94cqw;font-weight:900;padding:.52cqw .82cqw;border-radius:.68cqw;white-space:nowrap}
+#s7 .slide7-zoom-action span{margin-right:.25cqw}
+#s7 .slide-number{bottom:1.6cqw}
+.slide7-modal[hidden]{display:none!important}
+.slide7-modal{position:fixed;inset:0;z-index:9999;background:rgba(30,23,53,.78);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;backdrop-filter:blur(9px)}
+.slide7-modal-card{width:min(1300px,94vw);height:91vh;background:#fbfaff;border:1px solid #d9caf6;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px rgba(20,10,47,.34)}
+.slide7-modal-head{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff;border-bottom:1px solid #eee7f8;direction:rtl}
+.slide7-modal-head strong{color:#2b204a;font-size:17px}
+.slide7-modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.slide7-modal-actions button{background:#f1ecff;color:#6d50c6;border:1px solid #e4d9fa;border-radius:10px;padding:8px 11px;font-weight:800;font-size:13px}
+.slide7-modal-scroll{flex:1;min-height:0;overflow:auto;text-align:center;padding:24px;background:linear-gradient(135deg,#f4efff,#fff)}
+.slide7-modal-scroll img{display:block;max-width:none;max-height:none;width:100%;height:auto;margin:0 auto;object-fit:contain;transition:width .15s ease}
+
+/* V7.3 screen-fill adjustment and intrinsic image containment */
+#s7 .slide7-grid{height:37.3cqw}
+#s7 .slide7-choices{justify-content:space-between}
+#s7 .slide7-choice{min-height:7.0cqw}
+#s7 .slide7-image-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#s7 .slide7-image-stage img{min-width:0;min-height:0;max-width:100%;max-height:100%;}
+
+/* Final reviewer demo addendum 13-15 */
+.review-slide .mid-title{font-size:2.7cqw;max-width:80cqw;line-height:1.4;margin-bottom:.65cqw}
+.review-sub{font-size:1.12cqw;line-height:1.85;color:#887b9e;max-width:75cqw;margin:0 0 1.2cqw}
+.review-columns{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;margin-top:1.1cqw;align-items:start}
+.review-paper{background:#fff;border:1px solid #e7def9;box-shadow:0 14px 36px rgba(75,53,134,.06);border-radius:1.45cqw;padding:1.5cqw}
+.review-paper h3{font-size:1.4cqw;margin:0 0 .8cqw;color:#292044}.review-paper p{color:#7a6e91;font-size:1cqw;line-height:1.85;margin:.3cqw 0}
+.review-kpi{display:flex;gap:1cqw;align-items:center}.review-kpi strong{font-size:3.3cqw;color:#7457db}.review-kpi span{font-size:1.13cqw;line-height:1.75;font-weight:800;color:#2f264a}
+.review-row{display:flex;justify-content:space-between;align-items:center;gap:1cqw;margin:.8cqw 0;font-size:1.05cqw;color:#615475}
+.review-row input{width:23cqw;accent-color:#7659de}
+.review-calculation{display:flex;gap:.85cqw;margin:1cqw 0}.review-calculation div{flex:1;background:#faf7ff;border:1px solid #eae1f9;border-radius:1cqw;padding:.9cqw;text-align:center}.review-calculation b{display:block;font-size:1.6cqw;color:#654ac8}.review-calculation small{font-size:.85cqw;color:#8b80a0}
+.review-factor-bars{display:grid;gap:.7cqw;margin-top:1.1cqw}.review-factor{display:grid;grid-template-columns:12cqw 1fr 3cqw;gap:.65cqw;align-items:center;color:#68577f;font-size:.97cqw}.review-factor .bar{height:.55cqw;background:#efeaf9;border-radius:2cqw;overflow:hidden}.review-factor .bar span{display:block;height:100%;background:linear-gradient(90deg,#baa4f5,#795ee1);border-radius:2cqw}
+.review-tip{background:#f3edff;border:1px solid #e6dcfa;border-radius:1cqw;padding:1cqw 1.15cqw;color:#624f9e;font-size:.98cqw;line-height:1.8;margin-top:1cqw}
+.review-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:.9cqw;margin:1.5cqw 0}.review-flow>div{border:1px solid #e7dcf8;border-radius:1.25cqw;background:#fff;padding:1.3cqw .8cqw;text-align:center;box-shadow:0 12px 28px rgba(73,50,136,.06)}.review-flow b{display:block;font-size:1.14cqw;color:#382757;margin-top:.55cqw}.review-flow small{font-size:.83cqw;color:#87799d;line-height:1.6}.review-flow .review-icon{font-size:2.35cqw}
+.review-example{background:#f9f6ff;border:1px solid #e8defa;border-radius:1cqw;padding:1.1cqw 1.35cqw;color:#584779;font-size:1.01cqw;line-height:1.9}
+.review-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin-top:1.65cqw}.review-compare>div{min-height:14.3cqw;padding:1.55cqw;border:1px solid #e4d9f8;background:#fff;border-radius:1.4cqw;box-shadow:0 13px 30px rgba(64,44,112,.06)}.review-compare>div.current{background:#f3edff;border-color:#9c7af1}.review-compare h3{color:#352957;font-size:1.6cqw;margin:0 0 .75cqw}.review-compare p{color:#756a8a;font-size:1.03cqw;line-height:1.9}.review-compare .caption{color:#795bd9;font-size:.92cqw;font-weight:800}
+.review-sources{margin-top:1.1cqw;font-size:.8cqw;color:#9789a9;line-height:1.8}
+@media (prefers-reduced-motion: reduce){.review-paper *{animation:none!important}}
+</style><style id="final-template-alignment">
+#s14-review .agent-role-note{background:#f5efff;border:1px solid #e5d9fc;border-radius:.72cqw;color:#6650a5;padding:.48cqw .7cqw;margin:-.25cqw 0 .6cqw;font-size:.83cqw;line-height:1.75;}
+#s14-review .agent-role-note strong{color:#684bd0;}
+
+.club-marks{position:absolute;top:.55cqw;left:1.65cqw;right:1.65cqw;z-index:18;pointer-events:none;display:flex;justify-content:space-between;align-items:center;height:3.45cqw;direction:ltr}
+.club-marks img{display:block;object-fit:contain;object-position:center;max-height:3.3cqw;filter:drop-shadow(0 1px 1px rgba(20,13,49,.18))}
+.club-marks .mark-left{width:9.3cqw;height:3.2cqw}.club-marks .mark-right{width:7.8cqw;height:3.2cqw}
+.slide:not(.dark) .club-marks img{border-radius:.35cqw;padding:.25cqw .55cqw;background:rgba(42,30,86,.93);box-shadow:0 7px 17px rgba(34,22,65,.12)}
+/* Existing headings begin below logos. New content uses the original palette. */
+.mathab-structured{padding-top:5.25cqw !important}
+.mathab-structured .eyebrow{margin-bottom:.55cqw}
+.mathab-structured .mid-title{font-size:2.65cqw;line-height:1.35;margin-bottom:.85cqw}
+.mathab-structured .minor{font-size:1.07cqw;line-height:1.65}
+.agenda-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9cqw;margin-top:1.9cqw}
+.agenda-card{min-height:10.2cqw;text-align:right;background:#fff;border:1px solid #e7def8;border-radius:1.25cqw;padding:1.3cqw;display:flex;flex-direction:column;gap:.25cqw;transition:.2s;box-shadow:0 14px 32px rgba(82,62,132,.08)}
+.agenda-card:hover{background:#f3edff;transform:translateY(-.3cqw);border-color:#a48be8}
+.agenda-index{background:#eee8ff;color:#7458dc;border-radius:.6cqw;font-size:.92cqw;font-weight:900;width:2.7cqw;height:2.6cqw;display:grid;place-items:center;margin-bottom:.3cqw}
+.agenda-card b{font-size:1.22cqw;color:#2b2247}.agenda-card small{font-size:.83cqw;line-height:1.5;color:#8c80a5}
+.agenda-footer{margin-top:1.2cqw;padding:.9cqw;text-align:center;color:#745bc8;background:#f0eaff;border:1px solid #e5dafa;border-radius:1cqw;font-size:1cqw}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1cqw;margin-top:1.2cqw}
+.tech-card{position:relative;min-height:16.7cqw;border:1px solid #e7def8;background:#fff;border-radius:1.45cqw;padding:1.45cqw;box-shadow:0 15px 38px rgba(87,66,137,.07)}
+.tech-icon{width:4.1cqw;height:4.1cqw;display:grid;place-items:center;background:#f0ebff;border-radius:1.1cqw;font-size:2.15cqw;margin-bottom:.55cqw}
+.tech-card h3{font-size:1.45cqw;margin:.45cqw 0}.tech-card p{font-size:.98cqw;line-height:1.65;color:#7f7398;margin:.3cqw 0}
+.tech-tag{position:absolute;bottom:1cqw;right:1.4cqw;color:#6b4cce;background:#efeaff;border-radius:99px;padding:.28cqw .8cqw;font-weight:700;font-size:.78cqw}
+.tech-future{display:flex;gap:1.2cqw;align-items:center;margin-top:1.6cqw;border:1px solid #d9cdf6;background:linear-gradient(105deg,#f3edff,#fff);border-radius:1.35cqw;padding:1.25cqw 1.5cqw}
+.tech-future-icon{font-size:2.5cqw}.tech-future b{font-size:1.28cqw}.tech-future p{color:#776a94;margin:.25cqw 0;font-size:1cqw;line-height:1.65}
+.build-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.75cqw;margin-top:2.3cqw}
+.build-steps:before{content:'';position:absolute;left:6%;right:6%;top:3.3cqw;border-top:2px dashed #d9c8f8}
+.build-step{position:relative;z-index:1;min-height:15.7cqw;padding:1.2cqw 1cqw;background:#fff;border:1px solid #e9def8;border-radius:1.5cqw;display:flex;align-items:center;text-align:center;flex-direction:column;box-shadow:0 15px 33px rgba(66,46,121,.06)}
+.build-num{display:grid;place-items:center;background:#7557df;color:#fff;border-radius:50%;width:3cqw;height:3cqw;font-size:1.05cqw;font-weight:900}.build-emoji{font-size:2.1cqw;margin:.55cqw 0}
+.build-step b{font-size:1.1cqw;line-height:1.5}.build-step small{font-size:.83cqw;color:#847795;line-height:1.6;margin-top:.45cqw}
+.implementation-panel{display:flex;align-items:center;gap:1.1cqw;background:#f4eeff;border:1px solid #dfd2f8;border-radius:1.2cqw;padding:1.15cqw 1.3cqw;margin-top:1.5cqw}
+.implementation-icon{font-size:2.1cqw}.implementation-panel b{font-size:1.12cqw}.implementation-panel p{font-size:.96cqw;margin:.2cqw 0;line-height:1.65;color:#796c96}
+.implementation-cta{display:flex;gap:1cqw;justify-content:center;margin-top:1.15cqw}
+.refs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.15cqw;margin-top:1cqw}
+.ref-card{display:flex;gap:1.3cqw;align-items:center;background:#fff;border:1px solid #e6dcf9;border-radius:1.4cqw;padding:1.25cqw 1.4cqw;min-height:9.8cqw;box-shadow:0 12px 26px rgba(75,50,133,.06);transition:.2s}
+.ref-card:hover{border-color:#aa95e9;transform:translateY(-.2cqw)}.ref-mark{background:#f0ebff;color:#745bd4;padding:1.1cqw;border-radius:.9cqw;font-size:1.25cqw;font-weight:900}
+.ref-card b{display:block;font-size:1.21cqw}.ref-card small{display:block;font-size:.93cqw;line-height:1.45;color:#827695;margin:.3cqw 0}.ref-card em{color:#775cce;font-size:.86cqw;font-style:normal}
+.refs-disclaimer{margin-top:1.25cqw;background:#f1eaff;border-radius:1cqw;border:1px solid #e0d2fa;padding:1cqw 1.2cqw;color:#79639c;font-size:1cqw;line-height:1.65;text-align:center}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3cqw;margin-top:2.1cqw}
+.impact-card{background:#fff;border:1px solid #e8dffa;border-radius:1.45cqw;padding:1.5cqw;min-height:14.8cqw;box-shadow:0 16px 32px rgba(82,61,129,.08)}.impact-card span{display:grid;place-items:center;background:#f4efff;border-radius:1cqw;width:4.2cqw;height:4.2cqw;font-size:2.25cqw;margin-bottom:.7cqw}
+.impact-card b{font-size:1.46cqw}.impact-card p{font-size:1.05cqw;line-height:1.7;color:#857699;margin:.5cqw 0}
+.impact-evidence{margin-top:1.55cqw;padding:1.35cqw 1.5cqw;border-radius:1.25cqw;border:1px solid #dcd1fa;background:#f7f2ff;display:flex;gap:1.5cqw;align-items:center}
+.impact-evidence>div{min-width:19cqw;display:flex;align-items:center;gap:.75cqw;color:#4c367b;font-size:1.13cqw}.impact-emblem{font-size:2.1cqw}.impact-evidence p{font-size:1.04cqw;line-height:1.7;margin:0;color:#827394}
+.impact-cta{font-size:1cqw;color:#7b69a0;margin-top:1.3cqw;text-align:center}
+/* Adjust title strip on slides that need top-right eyebrow room */
+.slide:not(.dark):not(.mathab-structured) .eyebrow{padding-top:.35cqw}
+</style></head><body>
+<div class="app"><main aria-live="polite" class="stage" id="stage">
+<!-- 01 -->
+<!-- 02 -->
+<!-- 03 -->
+<!-- 04 -->
+<!-- 05 -->
+<!-- 06 -->
+<!-- 07 -->
+<!-- 08 -->
+<!-- 09 -->
+<!-- 10 -->
+<!-- 11 -->
+<!-- 12 -->
+<!-- 13 -->
+<section class="slide dark hero-slide active" data-label="الغلاف" data-notes="ابدأ بالمشكلة الكبرى: الفرص كثيرة، لكن اتخاذ قرار مناسب ثم إكماله هو التحدي الحقيقي. عرّف مَثاب كمساعد يجمع الصورة الكاملة قبل الالتزام." data-sequence="1" id="s1"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="cover-glow"></div>
+<div class="hero-shell">
+<div class="hero-brand"><span>MATHAB</span><span>✦</span></div>
+<div class="hero-visual">
+<span class="hero-planet a"></span><span class="hero-planet b"></span>
+<span class="hero-star a">✦</span><span class="hero-star b">✧</span><span class="hero-star c">✦</span>
+<div class="hero-core"><img alt="شعار مَثاب المعدل" class="hero-logo-bright" src="assets/mathab-logo-full-hero.png"/></div>
+</div>
+<h1 class="hero-title"><span class="accent">مَثاب…</span> من الفرصة إلى الإنجاز.</h1>
+<p class="hero-subtitle">فرص كثيرة، ووقت محدود… <strong>مَثاب يساعدك على معرفة ما يناسب التزاماتك، وتنظيم خطواتك، ومتابعة تقدّمك حتى الإنجاز.</strong></p><div class="presenter-tag light"><span class="dot">✦</span><span>إعداد: فاطمة محمد حمدي</span></div>
+<div class="hero-actions">
+<button class="btn outline" id="coverStartBtn">ابدأ العرض ←</button>
+<a class="btn light" href="../prototype/index.html" rel="noopener" target="_blank">جرّب مَثاب ↗</a>
+</div>
+<div class="hero-note">مساعد ذكي ينظم الفرص، يكشف التعارضات، ويحوّل التشتت إلى قرار أوضح وخطوات قابلة للمتابعة.</div>
+</div>
+<span class="slide-number">MATHAB · 01</span></section><section class="slide soft mathab-structured" data-label="الفهرس" data-notes="هذا ترتيب العرض حسب القالب المعتمد. نمر على المشكلة والحل والتقنية والتنفيذ والمراجع، ثم نعرض النموذج الأولي والأثر المتوقع." data-sequence="2" id="s-contents"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div>
+<div class="eyebrow">خريطة العرض / 7 محاور أساسية</div>
+<h2 class="mid-title">رحلتنا مع <span>مَثاب</span></h2>
+<p class="minor" style="margin:0 0 1cqw">قصة مشكلة واقعية، ثم حل قابل للتجربة، وخطة تطوير واضحة.</p>
+<div class="agenda-grid">
+<button class="agenda-card" data-open-section="s2"><span class="agenda-index">01</span><b>المشكلة</b><small>لماذا تتشتت الفرص والالتزامات؟</small></button>
+<button class="agenda-card" data-open-section="s4"><span class="agenda-index">02</span><b>الحل</b><small>ما الذي يقدمه مَثاب؟</small></button>
+<button class="agenda-card" data-open-section="s-technology"><span class="agenda-index">03</span><b>التقنيات</b><small>التقنيات الحالية والمخطط لها مستقبلًا</small></button>
+<button class="agenda-card" data-open-section="s-implementation"><span class="agenda-index">04</span><b>آلية التنفيذ</b><small>كيف بُنِي البروتوتايب؟</small></button>
+<button class="agenda-card" data-open-section="s-references"><span class="agenda-index">05</span><b>المراجع</b><small>مصادر موثوقة للمشروع</small></button>
+<button class="agenda-card" data-open-section="s7"><span class="agenda-index">06</span><b>النموذج الأولي</b><small>جولة عملية وتجربة تفاعلية</small></button>
+<button class="agenda-card" data-open-section="s-impact"><span class="agenda-index">07</span><b>الأثر والتطوير</b><small>القيمة المتوقعة وما بعدها</small></button>
+</div>
+<div class="agenda-footer">✦ اضغط على أي محور للانتقال مباشرة إليه، أو أكمل العرض بالترتيب.</div>
+<span class="slide-number">MATHAB · 02</span></section><section class="slide soft" data-label="تخيل الموقف" data-notes="ادعُ اللجنة لتخيّل هذا المشهد: فرصة جديدة وصلت الآن، لكن القرار لا يعتمد على الحماس فقط؛ بل على المواعيد والالتزامات والمتطلبات المتداخلة." data-sequence="3" id="s2"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">01 / البداية من الواقع</div><h2 class="mid-title" style="text-align:center">تصل فرصة جديدة… <span>لكن هل وقتك يسمح؟</span></h2><p class="minor" style="text-align:center;margin-top:.3cqw">قبل أن تقول «نعم»، هناك رسائل ومواعيد والتزامات ومتطلبات لا تظهر عادة في شاشة واحدة.</p><div class="scenario-layout">
+<div>
+<div class="scenario-center">
+<span class="badge">وضع مستخدم افتراضي</span>
+<h3 id="chaosMain">كيف تتابع كل هذا؟</h3>
+<p class="text-sm" id="chaosText">ابدأ بالضغط لرؤية كيف يتراكم التشتت، ولماذا تصبح إضافة فرصة جديدة قرارًا صعبًا.</p>
+<button class="btn" id="chaosBtn">وصول رسالة جديدة ✉</button>
+</div>
+<div class="scenario-bottom">
+<div class="mini-box"><b>رسائل متعددة</b><span>قبول، تحديث، دعوة، تذكير</span></div>
+<div class="mini-box"><b>مواعيد متقاربة</b><span>تأكيد حضور، تسليم، لقاءات</span></div>
+<div class="mini-box"><b>التزامات قائمة</b><span>دراسة، نادٍ، مشروع، تطوع</span></div>
+<div class="mini-box"><b>والنتيجة؟</b><span>قرار سريع… دون صورة مكتملة</span></div>
+</div>
+</div>
+<div class="scenario-right">
+<div class="float-mail one"><strong>📨 قبول في ورشة</strong><p>يتطلب تأكيد الحضور غدًا</p></div>
+<div class="float-mail two" id="mail2" style="opacity:.55"><strong>🗂️ تسليم مشروع</strong><p>الموعد النهائي بعد يومين</p></div>
+<div class="float-mail three" id="mail3" style="opacity:.55"><strong>🚀 دعوة هاكاثون</strong><p>10 ساعات أسبوعيًا</p></div>
+<div class="float-mail four" id="mail4" style="opacity:.55"><strong>📚 محاضرات ونادٍ</strong><p>التزامات قائمة مسبقًا</p></div>
+</div>
+</div><span class="slide-number">MATHAB · 03</span></section><section class="slide fill-panels" data-label="المشكلة" data-notes="وضح أن جوهر المشكلة ليس غياب الفرص، بل غياب الرؤية الموحّدة: الرسائل في مكان، والمواعيد في مكان، والتنفيذ في مكان آخر." data-sequence="4" id="s3"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">01 / جوهر المشكلة</div><h2 class="mid-title">المشكلة ليست قلة الفرص… <span>بل نقص الصورة الكاملة.</span></h2><p class="minor">الرسائل في مكان، والمواعيد في مكان، والتنفيذ في مكان آخر؛ لذلك يُتخذ القرار قبل أن تتضح الصورة.</p><div class="grid3" style="margin-top:3cqw"><div class="panel"><div class="icon-bubble">📨</div><h3>رسائل متفرقة</h3><p>التسجيل والقبول والتحديثات موزعة بين أكثر من حساب ومنصة.</p></div><div class="panel"><div class="icon-bubble alt">🗓️</div><h3>مواعيد متداخلة</h3><p>تظهر فرصة جديدة دون أن نعرف أثرها على الدراسة والعمل والأنشطة الأخرى.</p></div><div class="panel"><div class="icon-bubble teal">🧩</div><h3>تنفيذ غير واضح</h3><p>بعد القبول تبدأ مهام وتسليمات وتقييمات قد تضيع ما لم تُتابَع بوضوح.</p></div></div><div class="highlight-line" style="margin-top:2.7cqw;text-align:center"><div class="hl-main">التحدي الحقيقي ليس العثور على فرصة… بل التأكد من أنها تناسب وقتك ويمكنك إكمالها.</div><div class="hl-sub">ومن دون رؤية موحّدة، يبدأ القرار ناقصًا، ثم يتحول التنفيذ إلى ضغط وتشتت.</div></div><span class="slide-number">MATHAB · 04</span></section><section class="slide soft" data-label="الحل" data-notes="قدّم مَثاب بجملة واحدة: مساحة واحدة تربط بين الفرصة، متطلباتها، وجدول المستخدم حتى يتحول القرار من حدس إلى قرار أوضح." data-sequence="5" id="s4"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="grid2"><div><div class="eyebrow">02 / الحل</div><h2 class="big">وهنا يأتي<br/><span>مَثاب ✦</span></h2><p class="minor">مَثاب لا يكتفي بجمع الفرص؛ بل يربط بين الفرصة ومتطلباتها وجدولك الحالي، لتفهم الملاءمة قبل الالتزام وتتابع التنفيذ بعده.</p><div class="chiprow"><span class="pill">اجمع</span><span class="pill">افهم</span><span class="pill">قارن</span><span class="pill">خطّط</span><span class="pill">أنجز</span></div><div class="solution-note">بدل التنقل بين البريد والتقويم والمهام يدويًا، يجمع مَثاب الرحلة كاملة في مساحة واحدة تساعدك على القرار، ثم على الاستمرار.</div></div><div class="mock-frame" style="transform:rotate(-2deg);position:relative"><div class="mock-bar"><i></i><i></i><i></i></div><img alt="لقطة من لوحة تحكم مَثاب" class="mock" src="assets/dashboard.jpg"/><div class="mini-tag" style="top:-1.8cqw;left:-2cqw">✦ واجهة من المشروع</div></div></div><span class="slide-number">MATHAB · 05</span></section><section class="slide fill-panels" data-label="لمن صمم" data-notes="بيّن أن مَثاب لا يستهدف فئة ضيقة؛ بل أي شخص يواجه فرصًا متجددة والتزامات متعددة ويحتاج إلى المفاضلة بينها." data-sequence="6" id="s5"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">02 / الفئة المستهدفة</div><h2 class="mid-title">لمن صُمّم <span>مَثاب؟</span></h2><p class="minor">لكل من تتكرر أمامه الفرص، وتتزاحم حوله الالتزامات، ويحتاج إلى اختيار ما يناسبه بثقة.</p><div class="grid3" style="margin-top:2.6cqw"><button class="persona on" data-persona="0"><i>🎓</i><strong>طلاب ومتدربون</strong><small>معسكرات، دورات، مشاريع</small></button><button class="persona" data-persona="1"><i>🤝</i><strong>متطوعون وأعضاء أندية</strong><small>مبادرات، أنشطة، حضور</small></button><button class="persona" data-persona="2"><i>🚀</i><strong>مهتمون بتطوير الذات</strong><small>هاكاثونات، تعلّم، شهادات</small></button></div><div class="highlight-line" id="personaInfo" style="margin-top:2.7cqw;min-height:6cqw"><div class="hl-main">الاحتياج المشترك: قبل قبول أي فرصة، أحتاج أن أعرف إن كانت مناسبة لما لدي الآن.</div><div class="hl-sub">قد تختلف الفئة ونوع الفرص، لكن السؤال واحد: هل أستطيع الالتزام بها وإكمالها؟</div></div><span class="slide-number">MATHAB · 06</span></section><section class="slide soft review-slide" data-label="القيمة المضافة" data-notes="أظهر أننا راجعنا حلولًا قائمة ولم ندعِ تفوق مَثاب عليها بشكل قاطع. Notion Calendar يجمع بيانات التقويم وقواعد Notion، وReclaim يقدم تنظيمًا ذكيًا للوقت. مَثاب يركز في فكرته على رحلة الفرص من الدعوة حتى التسليم والتقييم. هذا تميّز مقترح يحتاج اختبار مستخدمين." data-sequence="7" id="s15-review"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">02 / مقارنة الحلول • ما الذي يميّز مَثاب؟</div><h2 class="mid-title">ما الذي يميّز اتجاه مَثاب <span>عن الأدوات القائمة؟</span></h2><p class="review-sub">القيمة لا تعني أن غيره لا ينظّم الوقت؛ بل أن مَثاب يربط قرار دخول الفرصة بمتطلباتها ومتابعتها حتى النهاية.</p><div class="review-compare"><div><div class="caption">أداة قائمة</div><h3>Notion Calendar</h3><p>يعرض بيانات تقويم ومواعيد وقواعد Notion ضمن تجربة التقويم.</p><p><b>محور التركيز:</b> تنظيم المواعيد والمحتوى المرتبط بها.</p></div><div><div class="caption">أداة قائمة</div><h3>Reclaim.ai</h3><p>يوفّر جدولة ذكية للمهام والأولويات وإعادة الترتيب بحسب قواعد المستخدم.</p><p><b>محور التركيز:</b> حماية الوقت وإعادة توزيع الأنشطة.</p></div><div class="current"><div class="caption">الفكرة التي نختبرها</div><h3>مَثاب</h3><p>يربط رسالة الفرصة بتقييم الملاءمة، ثم التقديم والقبول والمتطلبات والتسليمات والنتيجة.</p><p><b>محور التركيز:</b> الرحلة الكاملة للفرصة مع قرار يراجعه المستخدم.</p></div></div><div class="review-tip">الاختلاف هنا في نطاق المشكلة ورحلة الاستخدام. ليس دليلًا على تفوق مَثاب؛ نحتاج اختبارًا فعليًا لقياس الوقت الموفر ونسبة إكمال الالتزامات وجودة التوصيات.</div><div class="review-sources">مصادر المقارنة: وثائق Notion Calendar الرسمية، ووثائق Reclaim 2.0. الروابط ضمن ملف المشروع وصفحة «مختبر القرار».</div><span class="slide-number">MATHAB · 07</span></section><section class="slide soft fill-steps" data-label="الرحلة" data-notes="اشرح الرحلة كمنظومة واحدة: من وصول الفرصة، إلى فهمها، ثم فحص ملاءمتها، فاختيار الخطة، وأخيرًا متابعة الإنجاز." data-sequence="8" id="s6"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">02 / كيف يعمل؟</div><h2 class="mid-title">رحلة واحدة… <span>من الرسالة إلى الإنجاز.</span></h2><div class="stepbar"><button class="stepunit on" data-step="0"><div class="stepbadge">📨</div><strong>وصول الفرصة</strong><small>رسالة أو إضافة يدوية</small></button><button class="stepunit" data-step="1"><div class="stepbadge">🔎</div><strong>فهم المتطلبات</strong><small>مواعيد وشروط</small></button><button class="stepunit" data-step="2"><div class="stepbadge">📊</div><strong>فحص الملاءمة</strong><small>ساعات وتعارضات</small></button><button class="stepunit" data-step="3"><div class="stepbadge">🗓️</div><strong>اختيار الخطة</strong><small>مرنة / متوازنة / مكثفة</small></button><button class="stepunit" data-step="4"><div class="stepbadge">✅</div><strong>متابعة الإنجاز</strong><small>مهام وتسليمات</small></button></div><div class="highlight-line" id="stepInfo" style="margin-top:3.4cqw;min-height:7cqw">مثال: تصل دعوة إلى هاكاثون، فيعرضها مَثاب للمراجعة، ثم يفهم المطلوب، ويفحص الملاءمة، ويقترح طريقة متابعة أوضح.</div><p class="minor" style="text-align:center">اضغط على أي مرحلة لتشاهد كيف تنتقل الرحلة خطوة بخطوة من وصول الفرصة إلى متابعة تنفيذها.</p><span class="slide-number">MATHAB · 08</span></section><section class="slide soft review-slide" data-label="منطق القرار" data-notes="اعرض مثال الهاكاثون أمام لجنة التحكيم: 10 ساعات للنشاط، وساعتان للتحضير، وساعة للتنقل، مع 30 ساعة التزامات وسعة 42. حتى بدون تعارض واضح قد يتجاوز المجموع السعة. جرّب تغيير السعة والتعارض لتتغير النتيجة." data-sequence="9" id="s13-review"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">02 / منهجية تقييم الفرص</div><h2 class="mid-title">كيف يعرف مَثاب أن الفرصة <span>مناسبة فعلًا؟</span></h2><p class="review-sub">لا يكفي أن يكون اليوم خاليًا؛ يجب تقدير وقت المشاركة والتحضير والتنقّل، وقرب التسليم والطاقة والارتباط بالأهداف.</p><div class="review-columns"><div class="review-paper"><h3>المثال · هاكاثون افتراضي</h3><div class="review-calculation"><div><b>30</b><small>ساعة التزامات</small></div><div><b>10</b><small>ساعات النشاط</small></div><div><b>3</b><small>تحضير وتنقّل</small></div></div><div class="review-row"><span>السعة الأسبوعية: <b id="reviewCapacityValue">42</b> ساعة</span><input aria-label="السعة الأسبوعية" id="reviewCapacity" max="52" min="36" type="range" value="42"/></div><div class="review-row"><label><input checked="" id="reviewConflict" style="accent-color:#7659de" type="checkbox"/> تعارض في أحد المواعيد</label></div><div class="review-tip">الأوزان التوضيحية: الوقت 35% · التعارض 20% · قرب التسليم 15% · الطاقة 10% · ارتباط الهدف 20%.</div></div><div class="review-paper"><div class="review-kpi"><strong id="reviewScore">65</strong><span id="reviewVerdict">/ 100<br/>يحتاج إعادة توزيع أو تعديل</span></div><div class="review-factor-bars" id="reviewFactors"></div><div class="review-tip" id="reviewExplanation">30 + 10 + 3 = 43 ساعة مقابل سعة 42، أي تجاوز ساعة واحدة. القرار يحتاج مراجعة، حتى لو لم تظهر مواعيد متقاطعة.</div></div></div><span class="slide-number">MATHAB · 09</span></section><section class="slide soft mathab-structured" data-label="التقنيات المستخدمة" data-notes="فرّق بين تقنيات واجهة الويب المستخدمة فعلًا وبين Agentic AI الذي ما زال تصورًا مستقبليًا. لا تخلط مع تمرين البلوك تشين السابق للمعسكر." data-sequence="10" id="s-technology"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div>
+<div class="eyebrow">03 / التقنيات المستخدمة · Technology</div>
+<h2 class="mid-title">ماذا استخدمنا في <span>بناء مَثاب؟</span></h2>
+<p class="minor" style="margin:0 0 1.4cqw">نسخة ويب تفاعلية توضح المنطق الحالي — دون خادم بريد أو نموذج ذكاء اصطناعي متصل.</p>
+<div class="tech-grid">
+<div class="tech-card"><div class="tech-icon">🧱</div><h3>HTML</h3><p>هيكلة صفحات التعريف ولوحة التحكم والنموذج التفاعلي.</p><span class="tech-tag">مستخدم الآن</span></div>
+<div class="tech-card"><div class="tech-icon">🎨</div><h3>CSS</h3><p>الهوية البنفسجية والتجاوب مع الشاشات والتنسيقات.</p><span class="tech-tag">مستخدم الآن</span></div>
+<div class="tech-card"><div class="tech-icon">⚙️</div><h3>JavaScript</h3><p>تفاعل الواجهات وقواعد حساب الملاءمة وخطط الساعات.</p><span class="tech-tag">مستخدم الآن</span></div>
+<div class="tech-card"><div class="tech-icon">💾</div><h3>LocalStorage</h3><p>حفظ بعض بيانات المحاكاة داخل متصفح الجهاز نفسه.</p><span class="tech-tag">مستخدم الآن</span></div>
+</div>
+<div class="tech-future"><span class="tech-future-icon">🤖</span><div><b>Agentic AI وربط البريد والتقويم</b><p>تصور للتطوير المستقبلي: فهم رسائل متنوعة، اكتشاف التغيّرات واقتراح إعادة التخطيط <strong>بعد موافقة المستخدم</strong> — غير مفعّل في النموذج الحالي.</p></div></div>
+<span class="slide-number">MATHAB · 10</span></section><section class="slide soft" data-label="الثقة والخصوصية" data-notes="طمئن اللجنة أن الخصوصية ليست إضافة لاحقة؛ بل جزء من تصميم الفكرة: الربط اختياري، والصلاحيات محدودة، والقرار يبقى للمستخدم. اعرض فقط ما أنجزناه بالمحاكاة الآن، ولا توحِ بوجود ربط بالبريد أو نموذج Agentic AI فعلي." data-sequence="11" id="s12"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">03 / الثقة والخصوصية</div><h2 class="mid-title">الثقة والخصوصية… <span>جزء من الحل.</span></h2><p class="minor">تنظيم الفرص لا يعني التنازل عن الخصوصية؛ فالتجربة الجيدة يجب أن تساعد المستخدم من دون أن تسحب قراره أو بياناته.</p><div class="privacy-cards"><div class="panel"><div class="icon-bubble">🔐</div><h3>ربط اختياري</h3><p>لا يُربط البريد أو التقويم إلا بعد موافقة صريحة وواضحة من المستخدم.</p></div><div class="panel"><div class="icon-bubble alt">🛡️</div><h3>صلاحيات محدودة</h3><p>الوصول يكون للمصادر اللازمة فقط، مع إمكانية إيقاف الربط أو مراجعته في أي وقت.</p></div><div class="panel"><div class="icon-bubble teal">👤</div><h3>القرار للمستخدم</h3><p>مَثاب يوضّح ويقترح، لكن اعتماد الالتزام أو تجاهله يبقى بيد المستخدم.</p></div></div><div class="highlight-line" style="margin-top:3cqw;text-align:center">باختصار: مَثاب يساند القرار… لكنه لا يملك القرار.</div><span class="slide-number">MATHAB · 11</span></section><section class="slide mathab-structured" data-label="آلية التنفيذ" data-notes="اشرح كيف بنينا المشروع فعلًا، لا كيف يستخدمه العميل فقط. بدأنا من مشكلة وتجربة شخصية، ثم تصميم الواجهات وسيناريوهات محاكاة، ثم أضفنا قواعد حسابية وقابلية التفاعل. النتائج توضيحية وليست أداة اتخاذ قرار مثبتة سريريًا أو إحصائيًا." data-sequence="12" id="s-implementation"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div>
+<div class="eyebrow">04 / آلية التنفيذ · Implementation</div>
+<h2 class="mid-title">من المشكلة… إلى <span>بروتوتايب قابل للتجربة.</span></h2>
+<div class="build-steps">
+<div class="build-step"><span class="build-num">01</span><span class="build-emoji">💡</span><b>تحديد المشكلة</b><small>تشتّت فرص التدريب والمواعيد والالتزامات.</small></div>
+<div class="build-step"><span class="build-num">02</span><span class="build-emoji">🧭</span><b>تصميم الرحلة</b><small>من رسالة الفرصة إلى القرار والتسليم.</small></div>
+<div class="build-step"><span class="build-num">03</span><span class="build-emoji">🖥️</span><b>بناء الواجهات</b><small>صفحة تعريفية، لوحة تحكم، وفرص ومهام.</small></div>
+<div class="build-step"><span class="build-num">04</span><span class="build-emoji">🧮</span><b>تجربة المنطق</b><small>ساعات وتعارضات، توصية مفسّرة، وخطط.</small></div>
+<div class="build-step"><span class="build-num">05</span><span class="build-emoji">✅</span><b>المراجعة والتحسين</b><small>تسليمات وحالات، أمثلة بريد، واختبارات حسابية.</small></div>
+</div>
+<div class="implementation-panel"><div class="implementation-icon">🔍</div><div><b>ماذا يثبت النموذج الحالي؟</b><p>إمكانية عرض رحلة موحّدة، وتغيير المعطيات، وتفسير نتيجة حسابية، ومتابعة حالة الفرصة. لا يثبت بعد دقة توصية ذكية أو تكاملًا حقيقيًا مع البريد.</p></div></div>
+<div class="implementation-cta"><a class="btn" href="../demo/index.html" rel="noopener" target="_blank">افتح تجربة الهاكاثون ↗</a><a class="btn light" href="../prototype/index.html" rel="noopener" target="_blank">استكشف الموقع ↗</a></div>
+<span class="slide-number">MATHAB · 12</span></section><section class="slide soft mathab-structured" data-label="المراجع" data-notes="هذه روابط وثائق التقنية المستخدمة ومصادر مقارنة المنتجات. وضعت المصادر الرسمية لا انطباعات غير موثقة. مرّ عليها سريعًا؛ يستطيع المحكّم فتح المصدر من الشريحة. المواد البصرية من ملفات مشروع مَثاب نفسه." data-sequence="13" id="s-references"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div>
+<div class="eyebrow">05 / المراجع · References</div>
+<h2 class="mid-title">مصادر راجعناها لفهم <span>التقنية والحلول.</span></h2>
+<p class="minor" style="margin:.4cqw 0 1.5cqw">مراجع تقنية رسمية ومصادر المنتجات المقارَنة، وروابط قابلة للفتح مباشرة.</p>
+<div class="refs-grid">
+<a class="ref-card" href="https://developer.mozilla.org/en-US/docs/Web" rel="noopener" target="_blank"><div class="ref-mark">01</div><div><b>MDN · Web Technologies</b><small>هيكلة HTML، تنسيق CSS، وتفاعل JavaScript.</small><em>developer.mozilla.org ↗</em></div></a>
+<a class="ref-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" rel="noopener" target="_blank"><div class="ref-mark">02</div><div><b>MDN · localStorage</b><small>مبدأ حفظ المعلومات محليًا داخل متصفح المستخدم.</small><em>developer.mozilla.org ↗</em></div></a>
+<a class="ref-card" href="https://www.notion.com/product/calendar" rel="noopener" target="_blank"><div class="ref-mark">03</div><div><b>Notion Calendar</b><small>مرجع لفهم أدوات التقويم وتنظيم المواعيد.</small><em>notion.com ↗</em></div></a>
+<a class="ref-card" href="https://reclaim.ai/" rel="noopener" target="_blank"><div class="ref-mark">04</div><div><b>Reclaim.ai</b><small>مرجع لمقارنة مفهوم الجدولة الذكية وإدارة الوقت.</small><em>reclaim.ai ↗</em></div></a>
+</div>
+<div class="refs-disclaimer">هذه المراجع تدعم الجانب التقني والمقارنة، لكنها ليست إثباتًا لفاعلية مَثاب؛ فقياس الأثر يحتاج اختبارات استخدام مستقبلية.</div>
+<span class="slide-number">MATHAB · 13</span></section><section class="slide" data-label="الواجهات" data-notes="استعرض واجهة مَثاب بوضوح: اختر أولًا لوحة القيادة، ثم مؤشرات التقدم، ثم مساعد مَثاب. كل خيار يعرض مقتطفًا مكبرًا من لقطة حقيقية للبروتوتايب؛ ويمكن فتح الصورة بالكامل." data-sequence="14" id="s7"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">06 / من الفكرة إلى واجهة ملموسة</div><h2 class="mid-title">من الفكرة… إلى تجربة يمكن استكشافها.</h2><div class="slide7-grid">
+<div aria-label="أبرز واجهات مَثاب" class="slide7-choices">
+<p class="slide7-intro">اختر أي جزء لاستعراضه بشكل مقرّب، ثم افتح اللقطة بالحجم الكامل عند الحاجة.</p>
+<button aria-pressed="true" class="slide7-choice is-active" data-focus="0" type="button">
+<span class="slide7-choice-icon">📊</span>
+<span class="slide7-choice-text"><strong>لوحة القيادة</strong><small>فرصك والتزاماتك وأولوياتك في نظرة واحدة.</small></span>
+<span class="slide7-choice-number">01</span>
+</button>
+<button aria-pressed="false" class="slide7-choice" data-focus="1" type="button">
+<span class="slide7-choice-icon">📈</span>
+<span class="slide7-choice-text"><strong>مؤشرات التقدّم</strong><small>تابع إنجاز الجدول والمهام والفرص والتسليمات.</small></span>
+<span class="slide7-choice-number">02</span>
+</button>
+<button aria-pressed="false" class="slide7-choice" data-focus="2" type="button">
+<span class="slide7-choice-icon">✨</span>
+<span class="slide7-choice-text"><strong>مساعد مَثاب</strong><small>حلّل ملاءمة فرصة واستعرض خيارات التخطيط.</small></span>
+<span class="slide7-choice-number">03</span>
+</button>
+<div aria-live="polite" class="slide7-summary"><strong id="slide7SummaryTitle">تبدأ التجربة من صورة أوضح.</strong><p id="slide7SummaryText">لوحة القيادة تلخّص ما يحدث الآن وتلفت الانتباه إلى ما يحتاج متابعة.</p></div>
+</div>
+<div class="slide7-viewer">
+<div class="slide7-viewer-head"><span><i class="slide7-live-dot"></i> مقتطف مقرّب من البروتوتايب الحقيقي</span><span dir="ltr" id="slide7ViewCount">01 / 03</span></div>
+<div class="slide7-image-stage">
+<img alt="لقطة مقرّبة من لوحة قيادة مَثاب" id="slide7FocusImage" src="assets/slide7-dashboard-focus.png"/>
+</div>
+<div class="slide7-viewer-footer"><span id="slide7ImageCaption">واجهة لوحة القيادة · عرض مقرّب</span><button class="slide7-zoom-action" id="slide7ZoomOpen" type="button">تكبير الصورة <span>↗</span></button></div>
+</div>
+</div><span class="slide-number">MATHAB · 14</span></section><section class="slide review-slide" data-label="فهم الرسائل" data-notes="اشرح حدود النموذج: الرسائل الحالية معدّة مسبقًا وتُقرأ بقواعد محددة. لكن الفكرة المستقبلية هي أن Agentic AI يفهم صيغًا متنوعة، يتابع التغييرات، ويطلب تأكيد المستخدم قبل حفظ أي إجراء." data-sequence="15" id="s14-review"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">06 / دقة الاستخراج ودور الذكاء الاصطناعي</div><h2 class="mid-title">من رسالة غير منظمة… <span>إلى معلومات قابلة للمراجعة.</span></h2><p class="review-sub">لا ينبغي تخمين موعد أو فرض تسليمة: يعرض مَثاب مصدر المعلومة، ويطلب مراجعتها قبل إضافتها.</p><div class="review-flow"><div><span class="review-icon">📨</span><b>رسالة</b><small>دعوة، قبول، تحديث أو تذكير</small></div><div><span class="review-icon">🔎</span><b>استخراج أولي</b><small>اسم، موعد، ساعات، متطلبات</small></div><div><span class="review-icon">✅</span><b>مراجعة بشرية</b><small>تصحيح الحقول واختيار التسليمات</small></div><div><span class="review-icon">🗓️</span><b>تقييم ومتابعة</b><small>خطة مقترحة بعد الموافقة</small></div></div><div class="review-columns"><div class="review-paper"><h3>مثال رسالة هاكاثون</h3><div class="agent-role-note"><strong>✨ دور Agentic AI:</strong> في التصور المستقبلي، يقرأ الرسالة ويحلّلها ويستخرج المواعيد والمتطلبات والمهام؛ وهنا نعرض ذلك بمحاكاة.</div><div class="review-example">«دعوة إلى هاكاثون الحلول الذكية — يحتاج <b>10 ساعات أسبوعيًا</b>، ويطلب <b>تسليم تصور الفكرة خلال 6 أيام</b>».</div><p><b>الناتج التجريبي:</b> فرصة + متطلب تسليم مقترح يمكن إلغاؤه قبل الحفظ.</p></div><div class="review-paper"><h3>مثال رسالة دورة</h3><div class="review-example">«دورة مهارات البحث الذاتي — <b>3 ساعات أسبوعيًا</b>، تعتمد على الحضور فقط، <b>دون تسليم مشروع</b>».</div><p><b>الناتج التجريبي:</b> فرصة متابعة فقط؛ لا تُضاف تسليمة غير مذكورة.</p></div></div><div class="review-tip">اليوم: أمثلة ثابتة وقواعد محاكاة. مستقبلًا: فهم لغوي أوسع وتحقق من عدم اليقين مع Agentic AI، لكن دون تنفيذ إجراء حقيقي قبل إذن المستخدم.</div><span class="slide-number">MATHAB · 15</span></section><section class="slide soft" data-label="الخطط" data-notes="اشرح هنا نقطة التميّز الأساسية: مَثاب لا يكتفي بعرض الفرصة، بل يقارنها بالوقت المتاح، ويستعرض أكثر من خطة بشكل تلقائي وواضح. اعرض فقط ما أنجزناه بالمحاكاة الآن، ولا توحِ بوجود ربط بالبريد أو نموذج Agentic AI فعلي." data-sequence="16" id="s8"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">06 / نقطة التميّز</div><h2 class="mid-title">ليست كل فرصة مناسبة… <span>حتى لو بدت مغرية.</span></h2>
+<div class="grid2 plan-showcase">
+<div class="panel plan-visual">
+<div class="plan-visual-head">
+<strong>الخطة الحالية: <span id="planName" style="color:#7659de">المتوازنة</span></strong>
+<span class="badge auto-badge">عرض تلقائي</span>
+</div>
+<div class="plan-bars" id="planBars"></div>
+<div class="highlight-line" id="planReason">توزيع الساعات على عدة أيام يخفف الضغط ويمنح مساحة للمراجعة والالتزامات الأخرى.</div>
+</div>
+<div>
+<p class="minor" style="margin-top:0">مثال: فرصة جديدة تتطلب <b>8 ساعات أسبوعيًا</b>، بينما الالتزامات الحالية تقدَّر بنحو <b>30 ساعة</b>. هنا تظهر قيمة مَثاب في المقارنة قبل الالتزام.</p>
+<div class="plan-journey">
+<div class="plan-track">
+<button class="plan-node active" data-plan-node="متوازنة">
+<span class="dot">⚖️</span>
+<b>متوازنة</b>
+<small>الأنسب مع جدول مزدحم</small>
+</button>
+<button class="plan-node" data-plan-node="مرنة">
+<span class="dot">🌿</span>
+<b>مرنة</b>
+<small>ضغط أقل يوميًا</small>
+</button>
+<button class="plan-node" data-plan-node="مكثفة">
+<span class="dot">🚀</span>
+<b>مكثفة</b>
+<small>أيام أقل، جهد أعلى</small>
+</button>
+</div>
+</div>
+<div class="panel slider-panel">
+<div class="plan-meta">
+<span class="text-sm">السعة الأسبوعية المقدرة: <b id="capacityNum">42</b> ساعة</span>
+<span class="plan-mini-note">يمكنك أيضًا التبديل يدويًا بين الخطط.</span>
+</div>
+<input id="capacityRange" max="52" min="34" step="1" type="range" value="42"/>
+<div class="text-sm" id="planAssessment" style="margin-top:.55cqw;color:#7659de;font-weight:800">إجمالي العبء المتوقع: 38 ساعة من أصل 42 ساعة؛ المتبقي 4 ساعات ويمكن استيعاب الخطة.</div>
+</div>
+</div>
+</div>
+<div class="foot-caveat">هذا العرض يتبدّل تلقائيًا لتوضيح الفكرة، ويمكن تعديل السعة أو تبديل الخطة يدويًا داخل المثال.</div><span class="slide-number">MATHAB · 16</span></section><section class="slide" data-label="التسليمات" data-notes="هذه محاكاة حيّة لما بعد القبول. أكّد أن المتابعة لا تتوقف عند قبول الفرصة، بل تمتد إلى التنفيذ والتعديل والتقييم حتى الاكتمال." data-sequence="17" id="s9"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">06 / ما بعد القبول</div><h2 class="mid-title">القبول ليس النهاية… <span>بل بداية التنفيذ.</span></h2><p class="minor">بعض الفرص تنتهي بالحضور، وبعضها يبدأ بعدها العمل الحقيقي: مهام، تسليمات، تعديلات، وانتظار التقييم.</p>
+<div class="panel" style="margin-top:1.2cqw">
+<div class="deliver-live">
+<div class="deliver-overview">
+<div class="ring" id="deliverRing" style="width:9.7cqw;height:9.7cqw;background:conic-gradient(var(--violet) 0 0%,#ede6fa 0 100%)">
+<div class="ring-inner" style="width:7.1cqw;height:7.1cqw">
+<strong id="deliverPercent" style="font-size:2.2cqw">0%</strong>
+</div>
+</div>
+<div class="deliver-card" id="deliverCard">
+<div class="deliver-auto-note">
+<span class="badge">محاكاة حيّة</span>
+<span class="text-sm" style="color:#8e82a8">تتحرك تلقائيًا — ويمكن التحكم بها يدويًا</span>
+</div>
+<h4 id="deliverStateTitle">لم يبدأ التنفيذ بعد</h4>
+<p id="deliverStateDesc">بعد قبول الفرصة، تبدأ متابعة ما يجب إنجازه فعليًا. في هذه المرحلة لم يبدأ العمل بعد، لكن كل شيء جاهز للتتبع.</p>
+</div>
+</div>
+<div class="deliver-timeline" id="deliverStates">
+<button class="deliver-node on" data-status="0">
+<span>🚩</span>
+<b>لم يبدأ</b>
+<small>نقطة البداية</small>
+</button>
+<button class="deliver-node" data-status="1">
+<span>⚙️</span>
+<b>قيد التنفيذ</b>
+<small>بدء العمل</small>
+</button>
+<button class="deliver-node" data-status="2">
+<span>🛠️</span>
+<b>يحتاج تعديلًا</b>
+<small>ملاحظات وتحسين</small>
+</button>
+<button class="deliver-node" data-status="3">
+<span>📨</span>
+<b>بانتظار التقييم</b>
+<small>تم الإرسال</small>
+</button>
+<button class="deliver-node" data-status="4">
+<span>🏆</span>
+<b>مكتمل</b>
+<small>أُنجزت المهمة</small>
+</button>
+</div>
+<p class="text-sm" id="deliverHelp">تتحرك الحالة تلقائيًا لتوضيح الرحلة كاملة من البداية حتى الإنجاز.</p>
+</div>
+</div>
+<span class="slide-number">MATHAB · 17</span></section><section class="slide soft" data-label="تجربة الهاكاثون" data-notes="هذه محاكاة قصيرة للرحلة الكاملة. استخدمها لتربط بين الشرائح السابقة في سيناريو واحد واضح وسهل التتبع. اعرض فقط ما أنجزناه بالمحاكاة الآن، ولا توحِ بوجود ربط بالبريد أو نموذج Agentic AI فعلي." data-sequence="18" id="s10"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">06 / تجربة مباشرة</div><h2 class="mid-title">شاهد الرحلة كاملة… <span>في سيناريو واحد.</span></h2><div class="demo-stage"><div class="demo-check"><span class="badge" id="demoTag">المرحلة 1 / 4</span><h3 id="demoTitle">وصلت رسالة دعوة إلى هاكاثون</h3><p id="demoDesc">فرصة افتراضية تتطلب 10 ساعات أسبوعيًا، مع اقتراح تسليم تصور أولي.</p><button class="btn" id="demoNext" style="margin-top:.8cqw">الخطوة التالية ←</button></div><div class="mock-frame" style="overflow:hidden;max-height:24cqw"><div class="mock-bar"><i></i><i></i><i></i></div><img alt="لقطة من مساعد مَثاب" class="mock" src="assets/assistant.jpg" style="max-height:20cqw;object-fit:cover;object-position:top"/></div></div><div class="path-dots" id="demoDots"><i class="on"></i><i></i><i></i><i></i></div><div style="display:flex;justify-content:center;gap:1cqw;margin-top:1.7cqw"><a class="btn" href="../demo/index.html" rel="noopener" target="_blank">تجربة رحلة الهاكاثون الكاملة ↗</a><a class="btn light" href="../prototype/index.html" rel="noopener" target="_blank">فتح بروتوتايب مَثاب الكامل ↗</a><span class="text-sm" style="align-self:center">يمكن فتح البروتوتايب الكامل من الحزمة لاستكمال التجربة التفاعلية.</span></div><span class="slide-number">MATHAB · 18</span></section><section class="slide soft mathab-structured" data-label="الأثر المتوقع" data-notes="كل الأثر المعروض متوقّع وليس نتيجة تجربة مستخدمين موثقة. وضح كيف سنقيسه لاحقًا باستخدام نسبة إكمال الفرص، وضوح القرار، وعدد المواعيد الفائتة إن أجريت تجربة مناسبة." data-sequence="19" id="s-impact"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div>
+<div class="eyebrow">07 / الأثر المتوقع والتطوير · Impact</div>
+<h2 class="mid-title">الهدف ليس فرصًا أكثر… <span>بل قرارات أوضح.</span></h2>
+<div class="impact-grid">
+<div class="impact-card"><span>🧩</span><b>تقليل التشتت</b><p>جمع تفاصيل الفرصة والمتطلبات والمهام في مساحة واحدة.</p></div>
+<div class="impact-card"><span>🎯</span><b>تحسين المفاضلة</b><p>معرفة أثر الفرصة على الوقت والطاقة قبل الالتزام بها.</p></div>
+<div class="impact-card"><span>📈</span><b>استمرار المتابعة</b><p>تمييز ما بدأ وما يحتاج تعديلًا وما انتهى أو ينتظر تقييمًا.</p></div>
+</div>
+<div class="impact-evidence"><div><span class="impact-emblem">📏</span><b>كيف نقيس الأثر مستقبلًا؟</b></div><p>اختبار تجربة استخدام، وقياس فهم التوصية، وسهولة متابعة المواعيد، ومعدلات إكمال الالتزامات. <strong>لا توجد نتائج مستخدمين حقيقية مثبتة بعد.</strong></p></div>
+<div class="impact-cta"><span class="badge">المرحلة التالية</span> ربط اختياري وآمن للبريد والتقويم، ثم اختبار Agentic AI تحت إشراف المستخدم.</div>
+<span class="slide-number">MATHAB · 19</span></section><section class="slide" data-label="خارطة الطريق" data-notes="بيّن بوضوح ما تم إنجازه اليوم، وما الذي يمكن تطويره لاحقًا. الشفافية هنا تزيد مصداقية العرض. اعرض فقط ما أنجزناه بالمحاكاة الآن، ولا توحِ بوجود ربط بالبريد أو نموذج Agentic AI فعلي." data-sequence="20" id="s11"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="eyebrow">07 / ما أُنجز وما بعده</div><h2 class="mid-title">من بروتوتايب تفاعلي… <span>إلى منتج قابل للتوسع.</span></h2><div class="roadmap-journey">
+<div class="roadmap-track">
+<button class="road-node active" data-road="0"><span class="node-dot">🧪</span><span class="node-label">الآن</span><span class="node-title">البروتوتايب</span></button>
+<button class="road-node" data-road="1"><span class="node-dot">🔗</span><span class="node-label">الخطوة التالية</span><span class="node-title">تكاملات أساسية</span></button>
+<button class="road-node" data-road="2"><span class="node-dot">🤖</span><span class="node-label">التطوير المستقبلي</span><span class="node-title">Agentic AI</span></button>
+</div>
+<div class="road-details" id="roadInfo">
+<div class="road-badge">✓ مُنجز في النسخة الحالية</div>
+<h3>اليوم: بروتوتايب يوضح القيمة الأساسية</h3>
+<p>واجهات تفاعلية، بيانات افتراضية، أمثلة واضحة، ومحاكاة لرحلة اتخاذ القرار والمتابعة داخل مَثاب.</p>
+</div>
+</div><div class="highlight-line" style="margin-top:2cqw">قوة العرض هنا في وضوح المرحلة الحالية، مع رؤية واقعية لما يمكن تطويره لاحقًا.</div><span class="slide-number">MATHAB · 20</span></section><section class="slide dark hero-slide hero-end" data-label="الخاتمة" data-notes="اختم بإعادة الفكرة المركزية: القيمة ليست في كثرة الفرص، بل في وضوح القرار وإمكانية الإكمال. ثم افتح المجال للأسئلة." data-sequence="21" id="s16"><div class="club-marks"><img alt="شعار نادي طويق وأكاديمية طويق" class="mark-left" src="assets/tuwaiq-mark.png"/><img alt="شعار جامعة أم القرى" class="mark-right" src="assets/uqu-mark.png"/></div><div class="hero-shell">
+<div class="hero-brand"><span>شكرًا لكم</span><span>✦</span></div>
+<div class="hero-visual" style="margin-bottom:1.55cqw"><span class="hero-planet a"></span><span class="hero-planet b"></span><span class="hero-star a">✦</span><span class="hero-star b">✧</span><div class="hero-core"><img alt="شعار مَثاب المعدل" class="hero-logo-bright" src="assets/mathab-logo-full-hero.png"/></div></div>
+<h2 class="hero-title">مَثاب… من الفرصة إلى الإنجاز.</h2>
+<p class="hero-subtitle">فرص كثيرة، ووقت محدود… <strong>مَثاب يساعدك على معرفة ما يناسب التزاماتك، وتنظيم خطواتك، ومتابعة تقدّمك حتى الإنجاز.</strong></p><div class="presenter-tag light"><span class="dot">✦</span><span>إعداد: فاطمة محمد حمدي</span></div>
+<div class="hero-actions">
+<a class="btn light" href="../prototype/index.html" rel="noopener" target="_blank">جرّب مَثاب ↗</a>
+<button class="btn outline" id="restartPresentation">أعد العرض ↺</button>
+</div>
+</div>
+<span class="slide-number">MATHAB · 21</span></section></main><footer class="controls"><div><button class="ctrl primary" id="nextBtn">التالي ←</button><button class="ctrl" id="prevBtn">السابق →</button><button class="ctrl" id="jumpBtn" title="قائمة الشرائح">☷ الشرائح</button></div><div><span class="slide-label" id="slideLabel">الغلاف</span><span class="page-counter" id="counter">01 / 13</span><div class="progress"><i id="progressBar" style="width:7.7%"></i></div></div><div><button class="ctrl" id="notesBtn" title="ملاحظات المتحدث - N">ملاحظات</button><button class="ctrl" id="fullBtn" title="ملء الشاشة - F">⛶</button></div></footer></div><aside class="notes-pane" hidden="" id="notesPane"><strong>ملاحظات المتحدث</strong><div id="notesText"></div><small>اختصارات: الأسهم للتنقل، F لملء الشاشة، N للملاحظات، G لقائمة الشرائح، Esc للإغلاق.</small></aside><div class="jump-layer" id="jumpLayer"><div class="jump-box"><div style="display:flex;justify-content:space-between;align-items:center"><h2>انتقل إلى شريحة</h2><button class="ctrl" id="closeJump">إغلاق ✕</button></div><div class="jump-links" id="jumpLinks"></div></div></div><script>
+const slides=[...document.querySelectorAll('.slide')],total=slides.length;let current=0;
+const $=id=>document.getElementById(id);
+function go(i){current=Math.max(0,Math.min(total-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===current));$('slideLabel').textContent=slides[current].dataset.label;$('counter').textContent=`${String(current+1).padStart(2,'0')} / ${total}`;$('progressBar').style.width=`${(current+1)/total*100}%`;$('prevBtn').disabled=current===0;$('nextBtn').disabled=current===total-1;$('notesText').textContent=slides[current].dataset.notes||'لا توجد ملاحظات إضافية.';history.replaceState(null,'','#'+(current+1));}
+$('nextBtn').onclick=()=>go(current+1);$('prevBtn').onclick=()=>go(current-1);$('restartPresentation').onclick=()=>go(0);$('notesBtn').onclick=()=>{$('notesPane').hidden=!$('notesPane').hidden;$('notesText').textContent=slides[current].dataset.notes||''};$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();};
+function toggleJump(open){$('jumpLayer').classList.toggle('open',open)}$('jumpBtn').onclick=()=>toggleJump(true);$('closeJump').onclick=()=>toggleJump(false);$('jumpLayer').addEventListener('click',e=>{if(e.target===$('jumpLayer'))toggleJump(false)});
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${String(i+1).padStart(2,'0')} · ${s.dataset.label}`;b.onclick=()=>{go(i);toggleJump(false)};$('jumpLinks').append(b)});
+const roadTexts=[{badge:'✓ مُنجز في النسخة الحالية',title:'اليوم: بروتوتايب يوضح القيمة الأساسية',body:'واجهات تفاعلية، بيانات افتراضية، أمثلة واضحة، ومحاكاة لرحلة اتخاذ القرار والمتابعة داخل مَثاب.'},{badge:'الخطوة التالية',title:'تكاملات أساسية',body:'حسابات مستخدمين، حفظ آمن للبيانات، ربط البريد والتقويم بموافقة صريحة، وتذكيرات فعلية قابلة للتحكم.'},{badge:'التطوير المستقبلي',title:'Agentic AI',body:'فهم أعمق للرسائل، تحليل أدق للتعارضات، واقتراح إعادة تخطيط ذكي بعد موافقة المستخدم، مع بقاء القرار النهائي للمستخدم.'}];document.querySelectorAll('[data-road]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-road]').forEach(x=>x.classList.toggle('active',x===b));const item=roadTexts[+b.dataset.road];$('roadInfo').innerHTML=`<div class="road-badge">${item.badge}</div><h3>${item.title}</h3><p>${item.body}</p>`});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='n')$('notesBtn').click();if(e.key.toLowerCase()==='g')toggleJump(true);if(e.key==='Escape')toggleJump(false)});
+// Interactive problem messages
+let chaos=0;$('chaosBtn').onclick=()=>{chaos=(chaos+1)%5;['mail2','mail3','mail4'].forEach((id,i)=>{$(id).style.opacity=chaos>i ? .98 : .55;if(chaos===i+1)$(id).classList.add('burst');else $(id).classList.remove('burst')});$('chaosMain').textContent=['من أين أبدأ؟','ظهر موعد قريب يحتاج انتباهًا.','وصلت فرصة جديدة تبدو مغرية.','لكن الجدول الحالي مزدحم أصلًا.','هنا يصبح القرار أوضح مع مَثاب.'][chaos];$('chaosText').textContent=['ابدأ بالضغط لترى كيف تتراكم التفاصيل الصغيرة، وكيف يتحول القرار إلى عبء غير واضح.','وصلك تذكير بموعد قريب… لكن هل تم جمعه مع بقية التزاماتك أصلًا؟','ظهرت فرصة جذابة… ولكن هل لديك السعة الكافية فعلًا لقبولها؟','هناك دراسة ونادٍ ومشروع قائم… والصورة ما زالت مجزأة بين أكثر من مكان.','هنا يأتي دور مَثاب: يجمع الصورة، ويحوّل التشتت إلى قرار أوضح وخطة متابعة أبسط.'][chaos];$('chaosBtn').textContent=chaos===4?'أعد التجربة ↺':'وصول تحديث جديد ✉'};
+// Personas
+const personTexts=['<div class="hl-main">الاحتياج: معرفة ما إذا كانت فرصة تدريبية جديدة مناسبة مع الدراسة والمشاريع الحالية.</div><div class="hl-sub">المستخدم هنا لا يحتاج مزيدًا من الفرص بقدر ما يحتاج قرارًا أوضح قبل الالتزام.</div>','<div class="hl-main">الاحتياج: متابعة المواعيد والمهام وساعات التطوع ضمن أنشطة متعددة.</div><div class="hl-sub">القيمة الأساسية هي رؤية كل ما يخص الفرصة في مكان واحد بدل التنقل بين الرسائل والمنصات.</div>','<div class="hl-main">الاحتياج: اختيار فرص عالية الأثر دون تراكم الالتزامات فوق الوقت المتاح.</div><div class="hl-sub">ليس كل ما يبدو جذابًا مناسبًا الآن؛ الأهم اختيار ما يمكن إكماله فعلًا.</div>'];document.querySelectorAll('[data-persona]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-persona]').forEach(x=>x.classList.toggle('on',x===b));$('personaInfo').innerHTML=personTexts[+b.dataset.persona]});
+// Steps
+const stepTexts=['تصل الرسالة أو تُضاف الفرصة يدويًا، لتبدأ الرحلة من نقطة واضحة ومحددة.','يُستخرج نوع الفرصة والموعد والساعات والمتطلبات المحتملة، ثم يراجع المستخدم ما يجب إضافته فعلًا.','يقارن مَثاب الوقت المطلوب بالسعة الأسبوعية والالتزامات الحالية، ويوضح التعارضات قبل اتخاذ القرار.','تظهر أكثر من خطة مقترحة لتوزيع الجهد، ويمكن تعديلها بحسب أولويات المستخدم.','بعد القبول، تبدأ المتابعة الحقيقية: مهام، تسليمات، تعديلات، ثم إتمام الفرصة بصورة أوضح.'];document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-step]').forEach(x=>x.classList.toggle('on',x===b));$('stepInfo').textContent=stepTexts[+b.dataset.step]});
+// Dashboard hotspots
+const hotspotTexts=[['1 · لوحة القيادة','ملخص سريع للفرص الجارية، والسعة الأسبوعية، وما يحتاج انتباهًا الآن.'],['2 · مؤشرات التقدم والمهام','نسب واضحة للجدول والمهام والفرص والتسليمات، مع حالة كل فرصة ومراحلها بشكل مباشر.'],['3 · مساعد مَثاب','يوضح الحالة الحالية، ويقترح الخطوة التالية، ويقرب الوصول إلى التفاصيل بسرعة.']];
+function setHotspot(index){document.querySelectorAll('[data-hotspot]').forEach(x=>x.classList.toggle('on',+x.dataset.hotspot===index));document.querySelectorAll('[data-hotspot-card]').forEach(x=>x.classList.toggle('on',+x.dataset.hotspotCard===index));let d=hotspotTexts[index];$('hotspotInfo').innerHTML=`<div class='mini-title'>الفائدة</div><b>${d[0]}</b><p>${d[1]}</p>`;}
+document.querySelectorAll('[data-hotspot]').forEach(b=>b.onclick=()=>setHotspot(+b.dataset.hotspot));
+document.querySelectorAll('[data-hotspot-card]').forEach(b=>b.onclick=()=>setHotspot(+b.dataset.hotspotCard));
+// Plan comparisons
+const planMap={'متوازنة':{days:[0,3,0,3,0,2,0],name:'المتوازنة',why:'توزيع الساعات على عدة أيام يخفف الضغط ويمنح مساحة للمراجعة والالتزامات الأخرى.'},'مرنة':{days:[1,1,1,2,1,1,1],name:'المرنة',why:'جلسات أقصر يوميًا تجعل الخطة أخف، وتناسب من يفضّل تقدّمًا ثابتًا ومتدرجًا.'},'مكثفة':{days:[0,0,4,0,0,4,0],name:'المكثفة',why:'عدد أيام أقل قد يناسب بعض المستخدمين، لكنه يرفع العبء في الأيام المخصصة للعمل.'}};
+let plan='متوازنة';
+const planSequence=['متوازنة','مرنة','مكثفة'];
+let planAutoIndex=0;
+const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function renderPlan(){const cfg=planMap[plan];$('planName').textContent=cfg.name;$('planReason').textContent=cfg.why;$('planBars').innerHTML=cfg.days.map((v,i)=>`<div class="plan-bar"><div><i style="height:${Math.max(2,v/4*100)}%"></i></div><small>${days[i]}<br>${v}س</small></div>`).join('');document.querySelectorAll('[data-plan-node]').forEach(x=>x.classList.toggle('active',x.dataset.planNode===plan));const cap=+$('capacityRange').value;$('capacityNum').textContent=cap;$('planAssessment').textContent=`إجمالي العبء المتوقع: 38 ساعة من أصل ${cap} ساعة؛ ${cap>=38?`المتبقي ${cap-38} ساعات ويمكن استيعاب الخطة.`:`هناك تجاوز بمقدار ${38-cap} ساعات، لذا تحتاج الخطة إلى إعادة نظر.`}`;}
+function setPlan(next,manual=false){plan=next;planAutoIndex=planSequence.indexOf(next);renderPlan();if(manual)resetPlanAuto();}
+function advancePlan(){planAutoIndex=(planAutoIndex+1)%planSequence.length;setPlan(planSequence[planAutoIndex]);}
+let planAutoTimer;function resetPlanAuto(){clearInterval(planAutoTimer);planAutoTimer=setInterval(advancePlan,3200);}
+document.querySelectorAll('[data-plan-node]').forEach(b=>b.onclick=()=>setPlan(b.dataset.planNode,true));$('capacityRange').oninput=renderPlan;renderPlan();resetPlanAuto();
+// Deliverable interactive tracker
+const statusMeta=[
+{percent:0,title:'لم يبدأ التنفيذ بعد',desc:'بعد قبول الفرصة، تبدأ متابعة ما يجب إنجازه فعليًا. في هذه المرحلة لم يبدأ العمل بعد، لكن كل شيء جاهز للتتبع.',note:'تتحرك الحالة تلقائيًا لتوضيح الرحلة كاملة من البداية حتى الإنجاز.'},
+{percent:30,title:'بدأ تنفيذ التسليمة',desc:'هنا ينتقل المستخدم من النية إلى الفعل: تبدأ المهمة، وتصبح المتابعة أهم من مجرد تذكّرها.',note:'الآن يظهر أن التقدّم بدأ فعليًا، ويمكن قياسه ومراجعته.'},
+{percent:55,title:'ظهرت ملاحظات وتحتاج إلى تعديل',desc:'بعض الفرص لا تنتهي من أول محاولة؛ لذلك يحتاج المستخدم إلى معرفة ما الذي تغيّر وما الذي يجب تحسينه.',note:'هذه المرحلة مهمة لأنها تمنع ضياع التعديلات وسط الرسائل أو الملاحظات المتفرقة.'},
+{percent:85,title:'تم الإرسال وبقي التقييم',desc:'وصلت التسليمة إلى الجهة المنظمة، والآن ينتظر المستخدم النتيجة أو التقييم النهائي.',note:'يظل مَثاب يعرض المرحلة الحالية بوضوح حتى لا يلتبس الإرسال مع الاكتمال.'},
+{percent:100,title:'اكتملت الرحلة بنجاح',desc:'اكتملت التسليمة، وانعكس الإنجاز على مؤشرات التقدم؛ وهنا يرى المستخدم أثر المتابعة حتى النهاية.',note:'بهذا تصبح الفرصة رحلة مكتملة، لا مجرد قبولٍ ضاع بعد الحماس الأول.'}
+];
+let deliverState=0; let deliverTimer;
+function renderStatus(){const meta=statusMeta[deliverState];document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('on',+x.dataset.status===deliverState));$('deliverPercent').textContent=meta.percent+'%';$('deliverRing').style.background=`conic-gradient(var(--violet) 0 ${meta.percent}%,#ede6fa ${meta.percent}% 100%)`;$('deliverStateTitle').textContent=meta.title;$('deliverStateDesc').textContent=meta.desc;$('deliverHelp').textContent=meta.note;}
+function setStatus(next,manual=false){deliverState=next;renderStatus();if(manual)resetDeliverAuto();}
+function advanceStatus(){deliverState=(deliverState+1)%statusMeta.length;renderStatus();}
+function resetDeliverAuto(){clearInterval(deliverTimer);deliverTimer=setInterval(advanceStatus,3000);}
+document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.status,true));renderStatus();resetDeliverAuto();
+// demo sequence
+let demo=0;const demoStages=[['المرحلة 1 / 4','وصول فرصة جديدة','تصل رسالة دعوة إلى هاكاثون افتراضي، مع موعد ومتطلبات وساعات متوقعة للالتزام.'],['المرحلة 2 / 4','فهم المطلوب قبل الإضافة','يعرض مَثاب ما تم استخراجه من الرسالة: نوع الفرصة، الموعد، والمتطلبات المقترحة، ثم يترك للمستخدم قرار الإضافة أو التعديل.'],['المرحلة 3 / 4','فحص الملاءمة واختيار الخطة','تُقارن ساعات الهاكاثون بالسعة الأسبوعية والالتزامات الحالية، ثم تظهر خطط مختلفة يمكن الاختيار بينها.'],['المرحلة 4 / 4','متابعة التنفيذ حتى الإنجاز','بعد القبول، تنتقل المهمة إلى المتابعة: حالة التسليمة، التعديلات، والتقييم النهائي.']];function renderDemo(){let d=demoStages[demo];$('demoTag').textContent=d[0];$('demoTitle').textContent=d[1];$('demoDesc').textContent=d[2];$('demoNext').textContent=demo===3?'أعد السيناريو ↺':'الخطوة التالية ←';[...$('demoDots').children].forEach((x,i)=>x.classList.toggle('on',i<=demo))}$('demoNext').onclick=()=>{demo=(demo+1)%4;renderDemo()};renderDemo();
+const initial=Number(location.hash.slice(1));go(Number.isFinite(initial)&&initial>0?initial-1:0);
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const start=document.getElementById('coverStartBtn');
+  if(start){start.addEventListener('click',()=>{const next=document.getElementById('nextBtn'); if(next) next.click();});}
+});
+</script><div aria-label="تكبير واجهة مَثاب" aria-modal="true" class="slide7-modal" hidden="" id="slide7ZoomLayer" role="dialog">
+<div class="slide7-modal-card">
+<div class="slide7-modal-head"><strong id="slide7ZoomTitle">واجهة مَثاب — تكبير</strong><div class="slide7-modal-actions"><button id="slide7ZoomToggle" type="button">الصورة الكاملة</button><button aria-label="تكبير العرض" id="slide7ZoomIn" type="button">＋</button><button aria-label="تصغير العرض" id="slide7ZoomOut" type="button">−</button><button aria-label="إغلاق التكبير" id="slide7ZoomClose" type="button">✕</button></div></div>
+<div class="slide7-modal-scroll"><img alt="لقطة واجهة مَثاب بالحجم المكبّر" id="slide7ZoomImage" src="assets/slide7-dashboard-focus.png"/></div>
+</div>
+</div><script>
+(() => {
+  const detail = [
+    {src:'assets/slide7-dashboard-focus.png', full:'assets/dashboard.png', title:'لوحة القيادة', caption:'لوحة القيادة · مقتطف مقرّب', summaryTitle:'تبدأ التجربة من صورة أوضح.', summaryText:'لوحة القيادة تلخّص الفرص والسعة الأسبوعية وما يحتاج الانتباه الآن.', alt:'مقتطف مكبّر من واجهة لوحة قيادة مَثاب'},
+    {src:'assets/slide7-progress-focus.png', full:'assets/dashboard.png', title:'مؤشرات التقدّم', caption:'مؤشرات الإنجاز · مقتطف مقرّب', summaryTitle:'كل خطوة تظهر في مؤشرات واضحة.', summaryText:'نِسَب مستقلة لإنجاز الجدول والمهام والفرص والتسليمات.', alt:'مقتطف مكبّر من مؤشرات إنجاز مَثاب'},
+    {src:'assets/slide7-assistant-focus.png', full:'assets/assistant.png', title:'مساعد مَثاب', caption:'مساعد مَثاب · مقتطف مقرّب', summaryTitle:'القرار أوضح قبل الالتزام.', summaryText:'توضح الشاشة التحليل التجريبي وتقترح عدة طرق لتوزيع الوقت.', alt:'مقتطف مكبّر من مساعد مَثاب'}
+  ];
+  const $id=id=>document.getElementById(id);
+  let active=0, full=false, magnification=100;
+  const cards=()=>document.querySelectorAll('#s7 [data-focus]');
+  function render(){
+    const item=detail[active];
+    cards().forEach(el=>{let on=Number(el.dataset.focus)===active;el.classList.toggle('is-active',on);el.setAttribute('aria-pressed',String(on));});
+    $id('slide7FocusImage').src=item.src;
+    $id('slide7FocusImage').alt=item.alt;
+    $id('slide7ViewCount').textContent=String(active+1).padStart(2,'0')+' / 03';
+    $id('slide7ImageCaption').textContent=item.caption;
+    $id('slide7SummaryTitle').textContent=item.summaryTitle;
+    $id('slide7SummaryText').textContent=item.summaryText;
+    if(!$id('slide7ZoomLayer').hidden) updateModal();
+  }
+  function updateModal(){
+    const item=detail[active];
+    $id('slide7ZoomImage').src=full?item.full:item.src;
+    $id('slide7ZoomTitle').textContent=item.title+' · '+(full?'الواجهة كاملة':'عرض مقرب');
+    $id('slide7ZoomToggle').textContent=full?'العودة للتفاصيل':'الواجهة كاملة';
+    $id('slide7ZoomImage').style.width=magnification+'%';
+  }
+  cards().forEach(el=>el.addEventListener('click',()=>{active=Number(el.dataset.focus);render();}));
+  const modal=$id('slide7ZoomLayer');
+  $id('slide7ZoomOpen').addEventListener('click',()=>{full=false;magnification=100;modal.hidden=false;updateModal();$id('slide7ZoomClose').focus();});
+  $id('slide7ZoomClose').addEventListener('click',()=>{modal.hidden=true;$id('slide7ZoomOpen').focus();});
+  $id('slide7ZoomToggle').addEventListener('click',()=>{full=!full;magnification=100;updateModal();});
+  $id('slide7ZoomIn').addEventListener('click',()=>{magnification=Math.min(220,magnification+25);updateModal();});
+  $id('slide7ZoomOut').addEventListener('click',()=>{magnification=Math.max(75,magnification-25);updateModal();});
+  modal.addEventListener('click',event=>{if(event.target===modal)modal.hidden=true;});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden){event.stopImmediatePropagation();event.preventDefault();modal.hidden=true;}} ,true);
+  render();
+})();
+</script><script>
+// Additional live scoring demonstration for the reviewer: deterministic and local.
+function updateReviewScore(){
+ const cap=Number(document.getElementById('reviewCapacity').value);
+ const conf=document.getElementById('reviewConflict').checked;
+ const available=Math.max(0,cap-30),required=13,over=Math.max(0,required-available);
+ const parts=[['السعة مع التحضير',35,Math.max(0,100-over*24)],['تعارض الموعد',20,conf?30:100],['قرب التسليم',15,70],['الطاقة',10,60],['صلة الأهداف',20,80]];
+ const sc=Math.round(parts.reduce((s,x)=>s+x[1]*x[2]/100,0));
+ document.getElementById('reviewCapacityValue').textContent=cap;
+ document.getElementById('reviewScore').textContent=sc;
+ document.getElementById('reviewVerdict').innerHTML='/ 100<br>'+(over?'يحتاج إعادة توزيع':sc>=75?'مناسب مبدئيًا':'يحتاج مراجعة');
+ document.getElementById('reviewFactors').innerHTML=parts.map(x=>`<div class="review-factor"><span>${x[0]} · ${x[1]}%</span><div class="bar"><span style="width:${x[2]}%"></span></div><b>${Math.round(x[2])}</b></div>`).join('');
+ document.getElementById('reviewExplanation').textContent=`الإجمالي: 30 + 10 + 2 + 1 = 43 ساعة مقابل سعة ${cap} ساعة. ${over?'هناك تجاوز بمقدار '+over+' ساعة.':'لا يوجد تجاوز للسعة المدخلة.'} ${conf?'وهناك تعارض زمني يحتاج مراجعة.':'لكن عدم التعارض لا يضمن توافر الطاقة أو الوقت الكافي للتحضير.'}`;
+}
+document.getElementById('reviewCapacity').addEventListener('input',updateReviewScore);
+document.getElementById('reviewConflict').addEventListener('change',updateReviewScore);
+updateReviewScore();
+</script><script id="aligned-template-actions">document.querySelectorAll('[data-open-section]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const id=button.dataset.openSection;
+  const index=[...document.querySelectorAll('#stage > section.slide')].findIndex(s=>s.id===id);
+  if(index>=0 && typeof go==='function')go(index);
+ });
+});</script></body></html>
